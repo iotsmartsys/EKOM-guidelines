@@ -4,6 +4,8 @@
 
 **Estado:** aprovado e vigente
 
+Para consultar as diretrizes localmente com Ollama, veja o [RAG EKOM](docs/RAG-OLLAMA.md).
+
 Engineering Knowledge Orchestration Model (EKOM) é um modelo experimental de
 orquestração de engenharia no qual a especificação governa o workflow
 normativo dos agentes de IA, enquanto o Arquiteto mantém autoridade sobre
