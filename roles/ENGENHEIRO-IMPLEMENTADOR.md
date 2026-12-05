@@ -138,3 +138,11 @@ Antes de investigar solução ou registrar In Progress, verifique a qualificaç�
 do repositório nas regras comuns. Falha de Repository Readiness exige recusa sem
 mutação, informando contrato/revisão, escopo, requisito ausente e condição de
 retomada. Durante execução, siga regras imperativas antes dos exemplos.
+
+## Logging e diagnosticabilidade no escopo experimental
+
+Identifique e implemente as obrigações aplicáveis do
+[Logging Engineering Standard](../docs/LOGGING-ENGINEERING-STANDARD.md).
+Produza evidências e registre a
+[Diagnostic Coverage Matrix](../docs/LOGGING-COMPLIANCE.md#diagnostic-coverage-matrix)
+no relatório de implementação.

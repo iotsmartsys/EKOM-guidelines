@@ -38,6 +38,10 @@ operacionais devem preferir fontes normativas e vigentes. O prompt exige
 citação de caminho e seção e orienta o modelo a explicitar quando o contexto
 não sustenta uma resposta.
 
+O índice também recupera as fontes de logging da EKOM 5.1 Experimental.
+Confira o estado e a revisão no conteúdo antes de aplicar a orientação ao
+contrato de um adotante. A EKOM 5.0 é a versão oficial vigente.
+
 ## Opções
 
 ```sh

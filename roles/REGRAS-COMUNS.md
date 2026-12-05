@@ -354,3 +354,10 @@ arquitetural silenciosamente: exceção exige decisão humana com regra, motivo,
 alcance e validade. Precedente contraditório não se torna norma.
 
 Norma completa: [Repository Readiness](../docs/REPOSITORY-READINESS.md).
+
+## Logging e diagnosticabilidade no escopo experimental
+
+Confirme a habilitação e o alcance pelas fontes de contrato e qualificação.
+Nos escopos que adotam a revisão, siga o
+[roteamento experimental](../docs/EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental)
+e os critérios do papel recebido.

@@ -108,6 +108,10 @@ constitui aprovação de comportamento.
 - `<CONDIÇÃO OBJETIVA DE SUCESSO, INCLUSIVE CASOS EXECUTADOS QUANDO APLICÁVEL>`;
 - `<VALIDAÇÕES HUMANAS OU DE HARDWARE RESERVADAS À ETAPA POSTERIOR>`.
 
+Em escopo habilitado para logging experimental, relacione os critérios aos
+IDs aplicáveis do padrão e explicite marcos, resultado observável e meio de
+captura. Registre aqui os testes que a mudança exigir criar ou alterar.
+
 O build canônico dos entregáveis construíveis afetados é obrigação transversal
 do Implementador e não precisa ser autorizado ou repetido nesta especificação.
 Declare aqui somente matriz excepcional, artefato adicional ou restrição de

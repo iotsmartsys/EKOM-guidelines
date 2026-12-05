@@ -39,3 +39,6 @@
 ## Conformidade de construção
 
 <CONTRATO/REVISAO, READINESS/ESCOPO, REGRAS CONFRONTADAS, EVIDENCIAS E DESVIOS>
+
+Em escopo habilitado para logging experimental, inclua ou referencie a
+Diagnostic Coverage Matrix conforme `docs/LOGGING-COMPLIANCE.md` na raiz EKOM.

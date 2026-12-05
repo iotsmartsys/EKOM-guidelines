@@ -164,3 +164,9 @@ alcance e validade. Precedente contraditório não se torna norma.
 Fontes locais: `docs/rfc/REPOSITORY-ENGINEERING-CONTRACT.md` e
 `docs/rfc/REPOSITORY-READINESS.md`; configure caminhos equivalentes no roteador.
 Consulte também `docs/REPOSITORY-READINESS.md` na raiz do EKOM referenciada.
+
+## Logging e diagnosticabilidade no escopo experimental
+
+Quando a revisão experimental estiver aprovada no contrato local e habilitada
+para o recorte, siga a seção «Logging e Diagnosticabilidade — EKOM 5.1
+Experimental» de `docs/EKOM-METHOD.md` na raiz do EKOM referenciada.

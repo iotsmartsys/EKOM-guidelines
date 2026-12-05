@@ -864,3 +864,13 @@ classes de mudança.
 A [`DD-045`](DESIGN-DECISIONS.md#dd-045--a-autoria-confirma-o-rascunho-antes-do-registro-normativo)
 incorpora o aprendizado ao EKOM 4.6 sem reinterpretar especificações produzidas
 sob versões anteriores.
+
+## 36. Logging e diagnosticabilidade — avaliação documental
+
+A revisão **EKOM 5.1 Experimental, r1** propõe verificar a cobertura
+diagnóstica na Revisão existente. O RUN-001 exercitou cinco contextos
+sintéticos com representações copiáveis e comparáveis por atributos. O
+resultado informa a aplicabilidade documental. Custo em projetos reais,
+limites de firmware e eficácia da Revisão independente aguardam evidência
+de piloto. [Decisão de desenho](adr/ADR-0017-LOGGING-DIAGNOSTICABILITY-EXPERIMENT.md)
+e [relatório](reports/ekom-5.1-logging-diagnosticability/validation/run-001.md).
