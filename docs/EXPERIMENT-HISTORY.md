@@ -874,3 +874,9 @@ resultado informa a aplicabilidade documental. Custo em projetos reais,
 limites de firmware e eficácia da Revisão independente aguardam evidência
 de piloto. [Decisão de desenho](adr/ADR-0017-LOGGING-DIAGNOSTICABILITY-EXPERIMENT.md)
 e [relatório](reports/ekom-5.1-logging-diagnosticability/validation/run-001.md).
+
+A **r2** centra a verificação nas informações entregues à interface de
+logging e na capacidade de explicar o cenário. O RUN-002 registra os
+controles sintéticos, a relação entre requisitos e as limitações para
+piloto. [Decisões r2](adr/ADR-0017-LOGGING-DIAGNOSTICABILITY-EXPERIMENT.md)
+e [RUN-002](reports/ekom-5.1-logging-diagnosticability/validation/run-002.md).

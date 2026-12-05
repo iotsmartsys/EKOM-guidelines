@@ -199,12 +199,12 @@ se o conjunto é suficiente e qual risco residual aceita.
 
 ## Aprendizado experimental contínuo
 
-**EKOM 5.1 Experimental, r1 — Logging e Diagnosticabilidade.** A proposta
-integra um padrão verificável de eventos, evidência de cobertura e checagem
-na Revisão. Consulte o [recorte de adoção](docs/EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental),
-o [padrão](docs/LOGGING-ENGINEERING-STANDARD.md) e a
-[validação em cinco cenários](docs/reports/ekom-5.1-logging-diagnosticability/validation/run-001.md).
-A EKOM 5.0 segue oficial. A promoção exige decisão expressa do Arquiteto.
+**EKOM 5.1 Experimental, r2 — Logging e Diagnosticabilidade.** A revisão
+define informações diagnósticas mínimas e mensagens humanizadas, com
+verificação no fluxo de engenharia aplicável. A EKOM 5.0 segue oficial.
+[Recorte de adoção](docs/EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental),
+[padrão](docs/LOGGING-ENGINEERING-STANDARD.md) e
+[validação da r2](docs/reports/ekom-5.1-logging-diagnosticability/validation/run-002.md).
 
 As hipóteses da EKOM são continuamente confrontadas com experimentos reais.
 Teorias, papéis e mecanismos podem ser confirmados, ajustados ou refutados

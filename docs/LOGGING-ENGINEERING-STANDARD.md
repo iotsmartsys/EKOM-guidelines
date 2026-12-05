@@ -2,409 +2,277 @@
 
 **Classe da fonte:** Normativa no escopo experimental habilitado
 
-**Revisão:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r1
+**Revisão:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r2
 
 **Estado:** experimental. A EKOM 5.0 é a versão oficial vigente.
 
-A diagnosticabilidade é um atributo de qualidade sujeito à Revisão e ao aceite
-técnico. Este padrão governa a produção, estrutura, semântica, segurança e
-qualidade diagnóstica dos eventos produzidos pelo software. A
-[integração experimental ao método](EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental)
-define sua adoção por escopo.
+Este padrão governa a relevância, a clareza, a completude, a utilidade
+diagnóstica e a segurança das informações que o software produz e entrega à
+sua interface de logging. A aplicação e o mecanismo existente podem fornecer
+informações complementares. Uma informação já disponível e inequivocamente
+associada ao registro dispensa duplicação.
 
-Ficam fora da fronteira a infraestrutura de observabilidade, a escolha de
-fornecedores ou bibliotecas, agentes e coletores, envio e transporte dos logs,
-armazenamento e indexação, retenção e expurgo, dashboards, alertas e
-configuração operacional de ELK, Datadog, Grafana e equivalentes. A
-verificação usa a saída do produtor ou sua representação decodificada com
-contexto de origem. Ela deve ser executável sem plataforma externa.
+Siga o contrato de engenharia e os precedentes de logging aplicáveis à
+aplicação. Use a documentação existente para localizar essas referências e o
+catálogo de erros. Os precedentes devem comportar todas as informações
+obrigatórias. A aplicação pode complementar a mensagem com atributos
+estruturados, conforme seu padrão. A EKOM deixa à aplicação a escolha de
+estruturas, nomes de atributos, serialização, formatos e interoperabilidade.
 
-## Contrato dos eventos
-
-As chaves abaixo são os nomes lógicos usados nas evidências da EKOM. O
-produtor pode usar campos nativos, contexto fixo inequívoco ou códigos
-compactos com mapeamento documentado, tipado e determinístico para esses nomes.
-Omita campos inaplicáveis. Campo obrigatório ausente, vazio ou nulo é falha.
-Os tipos de identificadores e classificações são strings, salvo quando a
-tabela indicar outra representação. A unicidade de uma operação local pode
-resultar de uma chave composta documentada e capturada junto aos registros.
-
-| Aplicabilidade | Campos e semântica |
-|---|---|
-| Obrigatórios em cada evento | `service.name` identifica a aplicação ou o serviço lógico. `ekom.component.name` identifica o componente emissor. `event.name` é o identificador estável do tipo de ocorrência. `severity` é um nível canônico. O instante usa uma das representações de tempo abaixo. |
-| Tempo com relógio civil confiável | `timestamp` é o instante da ocorrência em UTC, representado como RFC 3339 em UTC ou inteiro desde a época Unix com unidade declarada. A resolução e a ordenação aplicadas a eventos simultâneos devem permitir a reconstrução exigida no recorte. |
-| Tempo sem relógio civil confiável | `ekom.time.monotonic_ms` é inteiro não negativo desde a origem monotônica, `ekom.time.session_id` identifica inequivocamente o domínio do relógio capturado e `ekom.time.sequence` é inteiro crescente por domínio para desempate. O contrato declara origem, reinício e tratamento de estouro. O tempo relativo permite ordem e duração no próprio domínio. |
-| Evento de operação identificável | `ekom.operation.id` identifica a execução local e `ekom.operation.name` identifica seu tipo. `ekom.operation.stage` identifica a etapa nos marcos de fluxo, decisões, falhas, retentativas e resultados. |
-| Decisão, resultado ou transição | `ekom.outcome` tipifica a ocorrência. `ekom.reason.code` é obrigatório em falha, recusa, impedimento observado, retentativa, degradação e recuperação. |
-| Contexto de trace ativo ou causalidade entre fronteiras | `trace_id` é obrigatório para o trace ativo e `span_id` o acompanha quando houver span ativo. Na forma lógica, use respectivamente 32 e 16 dígitos hexadecimais minúsculos, com valor diferente de zero. `ekom.correlation.id` identifica o vínculo preservado entre origens quando o trace não for suficiente, conforme LOG-009. |
-| Falha e dependência material | `error.type` é a categoria técnica estável em falhas técnicas, inclusive nas tentativas. `ekom.dependency.name` identifica a dependência lógica em sua fronteira registrada ou quando ela determinar decisão, falha ou degradação. |
-| Retentativa, duração ou condensação | `ekom.retry.attempt` é inteiro a partir de 1 e identifica a tentativa anunciada ou executada. `ekom.retry.limit` é inteiro com o total máximo de tentativas quando houver limite por contagem. `ekom.duration.ms` é número não negativo. `ekom.repeat.count` é inteiro positivo com o número de ocorrências condensadas que não foram emitidas individualmente. `ekom.repeat.window_ms` é inteiro positivo com a duração da janela. |
-| Auditoria coexistente | `ekom.record.kind` distingue `operational` e `audit` no esquema comum. Esquemas distintos podem usar um discriminador equivalente verificável na saída do produtor. |
-| Opcionais | `message` (texto sanitizado, apenas para leitura humana), `observed_timestamp` (instante civil em que o evento foi observado, com a mesma representação de `timestamp`), `service.version`, `service.namespace`, `service.instance.id`, códigos seguros do protocolo e `exception.type`. Detalhes opcionais também obedecem a LOG-002 e LOG-012. |
-
-`ekom.outcome` usa `success` para o resultado atingido, `failure` para falha
-técnica, `refused` para recusa esperada, `skipped` para operação prevista cujo
-impedimento foi observado pelo software, `retrying` para retentativa decidida,
-`degraded` para estado degradado e `recovered` para capacidade restabelecida.
-Marcos intermediários sem decisão ou resultado podem omitir o campo. A mesma
-operação pode ter uma tentativa `failure`, uma decisão `retrying` e
-resultado final `success`.
+A responsabilidade do Implementador termina na entrega à interface de logging.
+O componente responsável pelo processamento posterior governa filtros
+internos do mecanismo, buffering, saturação, descarte, coleta, transporte,
+persistência e demais operações. Garantias de entrega ou persistência e
+mecanismos de detecção de perda estão fora deste padrão. A auditoria segue os
+requisitos próprios do projeto. A aplicação no fluxo vigente está descrita no
+[método experimental](EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental).
 
 ## Requisitos e critérios de verificação
 
-### LOG-001 — Campos, origem e tempo
+Os requisitos incidem sobre novas implementações e componentes afetados por
+manutenções dentro do recorte habilitado. As condições de cada requisito são
+avaliadas pelo comportamento, pelo alcance observável do produtor e pelas
+fontes aprovadas do projeto. A forma de registrar a avaliação e a autoridade
+sobre exceções estão na [matriz e no gate](LOGGING-COMPLIANCE.md).
 
-**Aplicabilidade.** todo evento emitido pelo software no recorte.
+### LOG-001 — Informações diagnósticas mínimas
 
-**Regra.** Cumpra o contrato de campos e tipos, inclusive o modo de tempo e os
-campos condicionais. Contexto fixo só supre campos quando o vínculo com o
-registro é inequívoco. Tempo de observação posterior, quando registrado,
-permanece distinto do instante da ocorrência.
+**Aplicabilidade.** Todo registro de logging produzido dentro do recorte.
+As informações condicionais abaixo são obrigatórias quando sua condição se
+verifica. LOG-005 a LOG-008 indicam situações em que produzir um registro é
+obrigatório, inclusive quando o software continuaria sem registrar a ocorrência.
 
-**Verificação.** Decodifique amostras de todas as famílias aplicáveis e valide
-nomes, tipos, valores e condicionais. Consulte por serviço e componente. Em
-tempo relativo, inclua amostras de dois reinícios com tempos sobrepostos e
-confirme separação dos domínios e ordem de eventos simultâneos no mesmo domínio.
+**Regra.** Produza informações suficientes para que uma pessoa reconheça o
+que ocorreu e interprete as condições relevantes. A mensagem deve ser
+humanizada, em linguagem natural, clara, completa e relevante para o cenário.
+Atributos técnicos isolados, códigos ou o texto bruto de uma exceção não
+substituem a mensagem. O registro pode distribuir as informações entre a
+mensagem e o contexto associado, preservando a compreensão da mensagem.
 
-### LOG-002 — Estrutura e nomes
+| Informação | Condição objetiva | Critério de verificação |
+|---|---|---|
+| DateTime | Todo registro. Use data e hora quando houver relógio civil confiável ao produzir o registro. Em alvo sem esse relógio, use referência temporal relativa identificável no respectivo domínio, como tempo desde a inicialização com distinção de sessões quando a captura reunir reinícios. | A captura situa a ocorrência em relação à execução observada. Em tempo relativo, distingue a ordem que importa ao cenário e identifica o domínio quando houver risco de confundir reinícios. Data fictícia ou ausência de referência temporal não satisfazem a regra. |
+| LogLevel | Todo registro. | O nível é identificável e coerente com o efeito observado conforme LOG-004. |
+| Módulo ou classe de origem | Todo registro. | Uma pessoa identifica a origem emissora na captura ou em contexto inequívoco associado pelo mecanismo. Uma origem genérica que possa designar vários emissores do cenário é insuficiente. |
+| Contexto | Todo registro. Indique a operação ou atividade e a etapa, condição ou estado quando sua distinção mudar o diagnóstico. | A captura permite dizer em qual atividade o fato ocorreu e distingui-lo de outra etapa ou atividade plausível, quando houver. |
+| Mensagem humanizada | Todo registro. | Uma pessoa, usando o vocabulário da aplicação, consegue explicar o que aconteceu pela mensagem, e o registro apresenta os detalhes obrigatórios aplicáveis ao cenário. Texto como “Falhou” ou uma lista de atributos sem enunciado compreensível são insuficientes. |
+| Código do erro | A ocorrência corresponde a erro catalogado, inclusive ao erro conhecido que deve ser catalogado conforme LOG-003 no recorte. | O código registrado localiza uma única entrada estável e essa entrada descreve a ocorrência observada. |
+| Motivo da falha ou recusa | O software observa uma falha ou recusa e conhece o motivo. Quando conhece apenas a condição observada, registre esse fato e indique que a causa permanece indeterminada. | O motivo coincide com a condição introduzida ou observada no cenário. Quando indeterminado, o registro identifica os fatos conhecidos e evita atribuir causa sem evidência. |
+| Consequência operacional | A ocorrência muda o resultado esperado, a disponibilidade, o estado, o efeito produzido ou a continuidade da operação, e o produtor observa a mudança. | Compare o efeito descrito com o resultado observado, por exemplo, operação cancelada, execução parcial ou capacidade restabelecida. |
+| Ação subsequente | O fluxo tem resposta prevista conhecida naquele ponto, como retentar, usar alternativa, aguardar ou encerrar. | Compare a informação com a resposta prevista pelo fluxo. Quando conhecidos e relevantes, deve indicar quando ou sob que condição a ação ocorrerá. |
+| Identificação do recurso | Um recurso envolvido é necessário para localizar ou distinguir a ocorrência e pode ser identificado com segurança. Use identificação lógica ou redigida quando ela satisfizer as duas condições. | Confronte a referência com o recurso efetivamente envolvido e verifique que a informação obedece a LOG-012. |
 
-**Aplicabilidade.** todo formato de emissão no recorte.
+**Verificação.** Capture amostras representativas na interface de logging e
+confronte cada informação com a execução ou com outro oráculo do cenário.
+Considere em conjunto o que a aplicação fornece e o que o mecanismo associa
+ao registro. A forma de captura deve permitir atribuir as informações à
+mesma ocorrência.
 
-**Regra.** Preserve fronteiras de registro, identidade dos campos e tipos.
-Para novas chaves lógicas, use segmentos minúsculos separados por ponto e
-`snake_case` dentro de cada segmento. Reuse convenções OpenTelemetry quando
-o significado for o mesmo e use o namespace registrado no contrato local
-para extensões. Em cada mapa, documente chaves, tipos e conversões de unidade
-ou enumeração, incluindo o decodificador e sua versão se necessários.
+### LOG-003 — Catálogo de erros conhecidos
 
-**Verificação.** Parse a saída sem ler `message`, consulte igualdade e
-agrupamento por campos de diagnóstico e verifique o tipo após decodificação.
-Entrada com quebra de linha ou delimitador deve manter uma única fronteira
-de evento.
+**Aplicabilidade.** Cada aplicação mantém um catálogo de erros conhecidos.
+A manutenção de entradas se aplica aos erros introduzidos ou identificados no
+recorte cuja condição seja reconhecível pelo software, pelo contrato ou por
+diagnóstico reproduzível. Para exigir o código na emissão, o produtor deve
+poder reconhecer a condição correspondente naquele ponto. Uma exceção
+inesperada sem condição reconhecida segue LOG-001 e LOG-007.
 
-### LOG-003 — Identificadores de evento e motivo
+**Regra.** Use código único no catálogo da aplicação e estável para a mesma
+condição. Cada entrada contém descrição, condições conhecidas de ocorrência,
+impacto operacional, orientações de diagnóstico e possíveis ações corretivas
+quando conhecidas. O Implementador atualiza o catálogo à medida que introduz
+ou identifica erros conhecidos em sua atuação. O catálogo pode integrar a
+documentação existente. Adoção incremental dispensa inventário retroativo
+indiscriminado e código individual para toda exceção inesperada.
 
-**Aplicabilidade.** todo `event.name` e, quando presente, `ekom.reason.code`.
-
-**Regra.** Defina no código, esquema ou fonte referenciada no contrato conjuntos
-enumeráveis com significado de cada valor. Use nomes de evento em segmentos
-minúsculos separados por ponto, com `snake_case` nos segmentos, e motivos
-`snake_case`. Preserve o significado de identificadores em evolução
-compatível e use novo identificador para mudança semântica incompatível,
-mantendo referência à mudança. IDs de execução, valores de entrada, mensagens
-e detalhes dinâmicos ficam em campos distintos quando autorizados.
-
-**Verificação.** Confronte a definição versionada e amostras da mesma categoria
-com entradas diferentes. Os códigos coincidem para a mesma semântica e
-distinguem causas materiais diferentes descritas pela definição.
+**Verificação.** Compare as condições de erro introduzidas ou identificadas
+com as entradas correspondentes. Confira os elementos da entrada, a unicidade
+e a continuidade do código quando já existia. Provoque uma ocorrência que o
+produtor possa reconhecer e localize a entrada a partir da emissão. Verifique
+também se cada código de erro emitido na amostra remete à entrada correta.
 
 ### LOG-004 — Severidade operacional
 
-**Aplicabilidade.** todo evento operacional no recorte.
+**Aplicabilidade.** Todo registro operacional no recorte.
 
-**Regra.** Classifique a ocorrência pela consequência observada naquele
-momento e mapeie níveis nativos aos níveis abaixo. Falha recuperável de uma
-tentativa, enquanto a política ainda tem caminho de recuperação, pode gerar
-`WARN`. Falha terminal de uma operação exigida gera `ERROR` ou `FATAL`
-conforme o alcance. A recusa esperada usa `INFO` por padrão e pode usar
-`WARN` quando o contrato identificar o risco operacional que a distingue.
+**Regra.** Atribua a severidade pelo efeito operacional observado no ponto de
+emissão, usando os níveis existentes na aplicação. Use nível informativo para
+ocorrências normais e recusas previstas sem risco operacional adicional,
+nível de advertência ou equivalente para desvio recuperável ou degradação e
+nível de erro ou equivalente para falha terminal da operação exigida. Use a
+severidade correspondente à indisponibilidade quando uma falha impedir o
+início ou a continuidade do serviço. Níveis de detalhe podem apoiar
+diagnóstico direcionado.
 
-| Nível | Critério | Faixa OpenTelemetry |
-|---|---|---|
-| `TRACE` | detalhe de sequência interna para investigação de alta granularidade | 1–4 |
-| `DEBUG` | contexto técnico adicional para diagnóstico direcionado | 5–8 |
-| `INFO` | marco normal, decisão esperada, resultado bem-sucedido ou recuperação | 9–12 |
-| `WARN` | desvio recuperável, degradação ou situação esperada com risco operacional declarado | 13–16 |
-| `ERROR` | falha técnica terminal de uma operação exigida com o processo ainda operacional | 17–20 |
-| `FATAL` | falha técnica que impede o início ou a continuidade do serviço no processo atingido | 21–24 |
+**Verificação.** Compare os níveis usados em casos disponíveis de normalidade,
+recusa, recuperação possível e falha terminal com os efeitos conhecidos.
+Use o significado dos níveis locais, inclusive quando a aplicação tiver um
+único nível para falha terminal e indisponibilidade.
 
-**Verificação.** Provoque casos disponíveis de normalidade, recusa, tentativa
-recuperável e falha terminal. Compare `severity` ao impacto observado e ao
-mapeamento declarado. Quando houver numeração OpenTelemetry, confira a faixa.
+### LOG-005 — Marcos e resultados operacionais
 
-### LOG-005 — Marcos e resultados
+**Aplicabilidade.** Operações e transições afetadas relevantes para o
+resultado contratado, a disponibilidade, a segurança, o estado persistente
+ou o cumprimento de prazo contratado.
 
-**Aplicabilidade.** operações e transições de ciclo de vida introduzidas ou
-afetadas com impacto em resultado contratado, disponibilidade, segurança,
-estado persistente ou latência contratada.
+**Regra.** Registre o resultado ou a transição observada. Registre também o
+marco anterior observável quando uma espera, bifurcação ou interrupção
+anterior ao resultado criar estados que precisam ser distinguidos para
+explicar a execução. Uma operação atômica pode ser demonstrada pelo único
+resultado que explica a ocorrência. Em processo contínuo, use transições de
+estado ou unidades de trabalho com efeito relevante.
 
-**Regra.** Registre resultado terminal e a etapa correspondente. Registre
-entrada ou checkpoint anterior quando houver espera assíncrona, bifurcação,
-transição de ciclo de vida ou possibilidade de interrupção antes do resultado
-terminal que precise ser distinguida. Uma única ocorrência terminal basta em
-operações atômicas de uma única etapa se o resultado e eventual duração
-reconstroem todo o fluxo exigido. Para operação contínua, use unidade de
-trabalho ou transições observáveis de estado. Declare os marcos verificáveis
-e sua ordem esperada no critério aplicável.
+**Verificação.** Compare os registros com as etapas, efeitos e resultados
+observados em execução representativa. Quando houver caminho de interrupção
+ou espera aplicável, exercite-o e localize a última etapa observável.
 
-**Verificação.** Execute uma operação representativa e localize o resultado
-e os marcos declarados por atributos. Compare a ordem local e os resultados
-com o roteiro. Verifique inicialização, término controlado ou transições de
-conexão quando forem comportamentos do recorte.
+### LOG-006 — Recusas e impedimentos observados
 
-### LOG-006 — Decisões, recusas e impedimentos observados
+**Aplicabilidade.** Decisão ou condição observada pelo software que impede,
+recusa, adia ou suprime uma operação esperada.
 
-**Aplicabilidade.** decisões do software que mudam a execução esperada no
-recorte, incluindo recusa, supressão por política ou condição que impede
-agendamento ou processamento.
+**Regra.** Registre a decisão ou condição no ponto que a observa e diga qual
+operação deixou de prosseguir, em que contexto e por qual motivo conhecido.
+Quando o gatilho fica fora da fronteira observável, a validação deve
+identificar o limite e, quando disponível, o último marco observado.
 
-**Regra.** No ponto que observa a decisão ou a condição, registre etapa,
-resultado discriminável e código do motivo. Preserve o vínculo com a
-operação esperada quando sua identidade estiver disponível e for segura.
-Quando o gatilho já não chega ao software ou o produtor está indisponível,
-declare o limite e a última etapa observável. A ausência de um registro
-isolado não estabelece a causa de uma não execução.
+**Verificação.** Induza a condição, compare o motivo com a causa observada e
+confirme por efeito ou estado independente do log que a operação foi recusada,
+adiada ou impedida. Para gatilho invisível, demonstre o limite do produtor na
+evidência do cenário.
 
-**Verificação.** Provoque recusa ou impedimento observável, confirme a ausência
-do efeito esperado com um oráculo independente do registro e recupere a
-causa e a etapa por campos estruturados. Para gatilho invisível, confronte
-a fronteira documentada, a última etapa demonstrável e a evidência adicional
-de que o diagnóstico dependeria.
+### LOG-007 — Falhas técnicas e dependências
 
-### LOG-007 — Falhas e dependências
+**Aplicabilidade.** Falha técnica observada no recorte, inclusive em uma
+tentativa, ou resultado de integração que altere o fluxo abrangido.
 
-**Aplicabilidade.** falhas técnicas dos fluxos abrangidos e fronteiras de
-integração cujo resultado afete esses fluxos.
+**Regra.** Registre a falha ou o resultado no ponto que conhece seu contexto
+e sua consequência. Identifique a etapa e, conforme LOG-001, o recurso ou a
+dependência envolvida e o motivo conhecido. Quando houver propagação, registre
+na outra fronteira se ela acrescentar resultado ou consequência diagnóstica
+distinta. Preserve a distinção entre falha técnica e recusa esperada.
 
-**Regra.** Registre `failure`, `error.type`, motivo e etapa no ponto que
-classifica a ocorrência. Identifique a dependência por nome lógico quando
-participar da falha ou quando sua fronteira for marco necessário. Use categoria
-de erro de cardinalidade limitada e motivo estável com a causa conhecida.
-Reserve `error.type` para falha técnica e mantenha a recusa esperada
-consultável por resultado e motivo.
-Se a causa raiz for desconhecida, use código catalogado para essa condição,
-preservando a etapa e os fatos conhecidos. Uma propagação pode registrar
-o resultado de outra operação ou de outra fronteira diagnóstica com correlação.
+**Verificação.** Provoque a falha, confira etapa, dependência aplicável,
+motivo e consequência contra o comportamento observado e localize o erro
+catalogado quando aplicável. Quando a recusa for um comportamento suportado,
+compare as duas ocorrências e verifique se são distinguíveis.
 
-**Verificação.** Injete duas ocorrências de uma classe de falha com valores de
-entrada diferentes e uma de classe distinta, quando o recorte a comportar.
-Agrupe por `error.type` e filtre por etapa, motivo e dependência aplicáveis.
-Confira que uma recusa esperada, quando existente, fica fora do grupo técnico.
+### LOG-008 — Retentativa, alternativa, degradação e recuperação
 
-### LOG-008 — Retentativas, degradação e recuperação
+**Aplicabilidade.** O fluxo decide retentar, aciona uma alternativa, entra
+em degradação ou sai desse estado por política ou comportamento afetado.
 
-**Aplicabilidade.** políticas de retentativa, fallback, degradação ou
-recuperação introduzidas ou afetadas.
+**Regra.** Registre a decisão ou transição, o fato conhecido que a provocou e
+a resposta prevista. Em retentativa, indique a próxima tentativa e, quando
+definidos e conhecidos, o limite ou a condição e o momento para retentar.
+Registre o resultado observado da política, como esgotamento, restauração ou
+cancelamento. Ocorrências equivalentes podem compartilhar registro se a
+informação resultante ainda explicar o comportamento.
 
-**Regra.** Registre a decisão de retentar com motivo e número da próxima
-tentativa, o limite quando definido por contagem e o resultado final da
-operação. Falhas das tentativas seguem LOG-007. Registre entrada em degradação
-e recuperação com etapa, motivo e correlação suficiente para parear os
-estados. Use LOG-013 para repetição equivalente sem perder informação exigida.
+**Verificação.** Induza recuperação ou acionamento da alternativa e, quando
+previstos, esgotamento ou cancelamento. Reconstitua a decisão e seu resultado
+a partir da captura e compare com a política executada.
 
-**Verificação.** Provoque falha com recuperação e, se a política admitir,
-esgotamento ou cancelamento. Recupere a sequência, o motivo e o resultado por
-campos, inclusive a transição de volta a um estado operacional.
+### LOG-009 — Vínculo entre ocorrências
 
-### LOG-009 — Correlação local e distribuída
+**Aplicabilidade.** Dois ou mais registros do mesmo fluxo que precisem ser
+associados para explicar uma execução, inclusive entre fronteiras quando as
+pontas pertinentes estiverem no alcance e sob controle do recorte.
 
-**Aplicabilidade.** múltiplos marcos da mesma operação, eventos ligados a
-trace ativo ou fluxo que atravesse processo, serviço ou entrega assíncrona
-dentro do alcance autorizado.
+**Regra.** Preserve contexto suficiente para associar os registros corretos
+e separar execuções que possam ser confundidas. Use as convenções existentes
+da aplicação. Para pontas externas ao alcance, indique na evidência a
+fronteira até a qual o vínculo é demonstrável.
 
-**Regra.** Correlacione a execução local por identidade inequívoca no conjunto
-capturado. Em fronteiras, preserve trace ou ID de correlação comum, ou
-registre vínculo causal explícito por identidade nas duas pontas. Declare
-escopo de unicidade, propagação, fan-out e mudança de identidade quando
-aplicáveis. Em HTTP com contexto de trace suportado pelo contrato, use W3C
-Trace Context. Valide contexto recebido e trate ausência, formato inválido
-e fronteiras de confiança sem incorporar entradas brutas nem usar o
-identificador para autenticar. Declare limites quando uma ponta não aceita
-propagação e demonstre o nível de correlação ainda disponível. Uma fronteira
-sem vínculo comprovável permanece sem cobertura distribuída naquele trecho.
+**Verificação.** Reconstitua o fluxo com a evidência disponível. Se execuções
+puderem se sobrepor, intercale duas e determine a qual execução pertence cada
+marco relevante. Verifique o vínculo entre pontas quando a condição se
+aplicar.
 
-**Verificação.** Intercale duas execuções e reconstrua cada uma pela chave
-local, trace ou vínculos explícitos. Cruze eventos nas duas pontas quando
-sob controle e verifique preservação do vínculo quando ambas forem observáveis.
-Quando houver entrada de contexto, exercite contexto válido, ausente e
-inválido. O contexto inválido deve ser descartado e a operação deve manter
-identidade diagnóstica local.
+### LOG-010 — Informação temporal de desempenho
 
-### LOG-010 — Duração e desempenho
+**Aplicabilidade.** Etapa ou operação afetada com timeout, prazo ou orçamento
+de latência definido e observável pelo produtor, quando o intervalo ou a
+etapa da espera for necessário para explicar o resultado.
 
-**Aplicabilidade.** operações e etapas afetadas com prazo, timeout,
-orçamento de latência ou critério de desempenho no contrato do recorte.
+**Regra.** Informe a duração observada ou as referências que permitam
+determiná-la no mesmo domínio temporal. Quando duas etapas observáveis
+disputarem o mesmo prazo e a distinção mudar o diagnóstico, identifique a
+etapa responsável.
 
-**Regra.** Registre duração monotônica em milissegundos nos resultados do
-intervalo contratado. Declare limites de medição, unidade, resolução e
-tolerância verificável. Quando resultado final e espera competirem pelo
-mesmo orçamento e a espera for observável e relevante ao diagnóstico,
-identifique separadamente a espera e a execução por etapa ou evento.
-
-**Verificação.** Execute com duração controlada e confira o intervalo no
-campo estruturado, dentro da tolerância. Quando houver limiar, exercite os
-dois lados e isole a etapa responsável. Não subtraia relógios de domínios
-diferentes para estimar duração.
-
-### LOG-011 — Configurabilidade
-
-**Aplicabilidade.** todo produtor operacional no recorte.
-
-**Regra.** Declare configuração suportada para limiar ou habilitação de
-níveis, seu valor padrão, alcance, reversão e efeito. Em ambiente restrito,
-configuração no build é admissível quando a mudança for verificável.
-Eventos obrigatórios e seus atributos permanecem demonstráveis em todos os
-perfis suportados. A implementação pode protegê-los do filtro ou restringir
-perfis incompatíveis.
-
-**Verificação.** Confronte o conjunto de perfis suportados com a política de
-filtro. Capture um cenário no padrão e em outro perfil válido, demonstrando
-a mudança em eventos opcionais e a preservação dos obrigatórios. Exercite o
-valor mais restritivo quando houver mais de dois perfis.
+**Verificação.** Compare o intervalo ou a etapa revelada com execução de
+tempo controlado, considerando a resolução disponível e o comportamento
+contratado. Exercite os lados do limiar quando ambos forem alcançáveis.
 
 ### LOG-012 — Proteção de informações
 
-**Aplicabilidade.** campos, texto, exceções, contexto e evidências em todo o
-recorte.
+**Aplicabilidade.** Toda informação entregue à interface de logging e toda
+evidência produzida ou versionada no recorte.
 
-**Regra.** Exclua da emissão segredos, credenciais, tokens, chaves, strings de
-conexão com segredo, dados pessoais sensíveis e dados confidenciais. Use
-seleção explícita de campos permitidos e tratamento de valores antes da
-emissão. Cabeçalhos, payloads, URLs, tópicos e exceções brutas podem conter
-dados vedados. Prefira código de erro, nome lógico, rota parametrizada e
-identidade opaca sem conteúdo sensível. Relatórios versionáveis usam
-somente evidência sanitizada conforme o [método 5.0](EKOM-METHOD.md#80-informações-sensíveis-não-são-versionadas).
+**Regra.** Exclua credenciais, segredos, tokens, chaves, dados pessoais
+sensíveis e outras informações vedadas pelo projeto. Selecione ou sanitize
+antes da emissão os dados derivados de entradas, recursos e exceções. Use
+referências seguras que preservem o diagnóstico aplicável. As evidências
+seguem também a [regra 8.0 da EKOM 5.0](EKOM-METHOD.md#80-informações-sensíveis-não-são-versionadas).
 
-**Verificação.** Inspecione fontes e caminhos de dados, incluindo mensagens de
-erro, e capture sucesso e falha com marcadores sintéticos em entradas
-vedadas. A saída completa deve conter zero ocorrências dos marcadores ou de
-representações que os revelem, mantendo os campos diagnósticos exigidos.
-Aplique o mesmo exame à evidência que será versionada.
+**Verificação.** Inspecione os caminhos dos dados relevantes e exercite
+entradas com marcadores sintéticos, inclusive caminhos de falha que possam
+repeti-las. Confira a ausência dos marcadores e de representações que os
+revelem na captura e na evidência compartilhável. Confirme a presença das
+informações diagnósticas obrigatórias após a sanitização.
 
-### LOG-013 — Frequência, redundância e volume
+### LOG-013 — Relevância em emissões repetidas
 
-**Aplicabilidade.** todo fluxo no recorte para redundância. Limites
-mensuráveis se aplicam adicionalmente a laços, retentativas, conexões
-persistentes, eventos opcionais de alta frequência ou caminhos em que a
-taxa ou o tamanho possam exceder o orçamento de recursos declarado.
+**Aplicabilidade.** O produtor repete informação equivalente no mesmo
+fluxo observável ou pode repetir emissões em laço, retentativa ou conexão
+persistente.
 
-**Regra.** Dê a cada ocorrência diagnóstica um local de emissão por
-responsabilidade. Declare, nos caminhos sujeitos a limite, a janela, as chaves
-de agregação, o teto de registros ou bytes e o tamanho máximo por evento
-quando relevante. Aplique o teto no produtor e descreva o comportamento
-quando os limites de emissão ou de agregação forem alcançados. Condensação de
-ocorrências obrigatórias equivalentes preserva primeira ocorrência por grupo,
-contagem e janela em resumo consultável, mudanças distintas de estado e
-resultados terminais. A chave deve manter motivo, etapa e dependência
-aplicáveis e preservar as fronteiras de operação exigidas por LOG-009.
-Amostragem de eventos opcionais deve ser distinguível de condensação. Sempre
-que o produtor puder detectar perda de evidência obrigatória, exponha um
-indicador estruturado dessa perda. Perda demonstrada prejudica a cobertura
-do cenário correspondente.
+**Regra.** Evite duplicação diagnóstica e respeite limites de recursos do
+produtor estabelecidos pelo projeto. Ao condensar ou reduzir emissões,
+preserve causa, decisões, mudanças distintas, resultados e contexto
+necessário para associá-los. Informações que mudam o diagnóstico devem
+continuar distinguíveis.
 
-**Verificação.** Confronte as camadas que podem registrar a mesma ocorrência
-e exercite uma rajada conhecida no caminho limitado. Compare quantidade ou
-bytes com o teto, reconcilie ocorrências individuais e condensadas por grupo
-e verifique preservação dos eventos de transição, resultados e correlação.
-Se o produtor reconhecer perda, provoque essa condição e confira o indicador
-no registro capturado.
-
-### LOG-014 — Logging operacional e auditoria
-
-**Aplicabilidade.** software que também produza eventos sujeitos a contrato de
-auditoria no recorte.
-
-**Regra.** Distinga as duas finalidades por classificação estruturada ou
-esquema inequivocamente identificável. Operacional explica execução e falhas.
-Auditoria demonstra os fatos exigidos pelo contrato de auditoria aplicável.
-Controles de nível, agregação ou amostragem operacional não podem descartar
-ou modificar registros exigidos pela auditoria. A regra de proteção de
-informações continua aplicável.
-
-**Verificação.** Provoque uma operação que gere ambos. Identifique cada
-registro por estrutura e demonstre que o perfil operacional mais restritivo
-mantém as propriedades de auditoria exigidas pela fonte normativa respectiva.
+**Verificação.** Capture um fluxo repetido e verifique se as ocorrências
+necessárias ainda podem ser explicadas e se duplicações evitáveis foram
+eliminadas. Confira limites locais de recursos do produtor se houver.
+Examine a produção de informações até a interface de logging.
 
 ### LOG-015 — Adoção incremental e preservação
 
-**Aplicabilidade.** manutenção de implementação existente dentro de escopo
-experimental habilitado.
+**Aplicabilidade.** Novas implementações e manutenção de componentes em
+escopo habilitado. A comparação com a baseline se aplica quando a mudança
+toca um comportamento com capacidade diagnóstica existente.
 
-**Regra.** Aplique o padrão ao comportamento novo e às fronteiras diagnósticas
-afetadas pela manutenção. Registre a capacidade anterior relevante
-(eventos, consultas, correlação e consumidores conhecidos) e preserve-a,
-inclusive por equivalência comprovada. Se houver alteração deliberada de
-contrato diagnóstico, explicite impactos e decisão humana aplicável.
-Componentes legados fora do recorte ficam sob a baseline própria.
+**Regra.** Aplique o padrão aos comportamentos novos e afetados. Preserve
+capacidades diagnósticas relevantes existentes, inclusive por equivalência
+verificável. Alterações deliberadas dessas capacidades seguem a autoridade do
+projeto e as decisões de exceção quando houver obrigação aplicável. Limite o
+levantamento da baseline às capacidades tocadas pela mudança.
 
-**Verificação.** Confronte o recorte com o inventário dirigido do contrato
-afetado e compare a evidência anterior e a posterior, ou uma representação
-verificável da anterior. Identifique capacidade preservada, perda ou alteração
-expressamente governada. A ausência de baseline verificável é limitação de
-evidência para a preservação alegada.
+**Verificação.** Confronte o recorte e as evidências com os comportamentos
+novos e afetados. Onde houver capacidade diagnóstica anterior relevante,
+reproduza o diagnóstico antes e depois ou use uma baseline verificável
+equivalente. Registre separadamente limitação de evidência e perda constatada.
 
-## Exemplos
+## Exemplo de mensagem
 
-Este evento operacional representa uma recusa esperada em uma operação HTTP
-sem trace ativo. As chaves já estão normalizadas.
-
-```json
-{
-  "timestamp": "2026-12-05T12:00:00Z",
-  "service.name": "orders",
-  "ekom.component.name": "api",
-  "event.name": "orders.submit.refused",
-  "severity": "INFO",
-  "ekom.operation.id": "op-41",
-  "ekom.operation.name": "submit_order",
-  "ekom.operation.stage": "eligibility",
-  "ekom.outcome": "refused",
-  "ekom.reason.code": "state_closed"
-}
+```text
+Falha na conexão MQTT com o broker mqtt_emqx.
+Motivo: tempo limite de conexão excedido.
+Tentativa 3 de 5.
+Próxima tentativa em 30 segundos.
 ```
 
-O registro abaixo é não conforme para uma falha de dependência. O código de
-evento varia por execução, a severidade terminal é inadequada e as
-propriedades para consultar etapa, dependência, motivo e erro aparecem
-somente no texto ou faltam (LOG-001, LOG-002, LOG-003, LOG-004 e LOG-007).
+O mecanismo existente pode associar data, hora, nível e origem à mensagem.
+Se a ocorrência mudar a disponibilidade, indique a consequência observada.
+Para erro catalogado, inclua também o código correspondente.
 
-```json
-{
-  "message": "op-41: timeout na etapa reserve ao consultar inventory",
-  "severity": "DEBUG",
-  "event.name": "orders.submit.op-41"
-}
-```
+## Referências informativas
 
-## Evidência e revisão
-
-A [Diagnostic Coverage Matrix e o Logging Compliance Gate](LOGGING-COMPLIANCE.md)
-definem como comprovar e revisar os requisitos.
-
-## Referências e interoperabilidade
-
-O OpenTelemetry orienta a semântica de origem, instante, evento nomeado,
-correlação e severidade, além da separação entre corpo, recurso e atributos.
-O perfil EKOM estabelece seu próprio mínimo e qualifica a aplicação de
-convenções de eventos em desenvolvimento. SDK, OTLP e infraestrutura são
-escolhas locais. [Logs Data Model](https://opentelemetry.io/docs/specs/otel/logs/data-model/),
-[Semantic Conventions para eventos](https://opentelemetry.io/docs/specs/semconv/general/events/),
-[serviços](https://opentelemetry.io/docs/specs/semconv/resource/service/),
-[`error.type`](https://opentelemetry.io/docs/specs/semconv/registry/attributes/error/)
-e [exceções em logs](https://opentelemetry.io/docs/specs/semconv/exceptions/exceptions-logs/).
-
-ECS e Datadog confirmam a utilidade de origem, tempo, nível e correlação como
-campos consultáveis. ECS separa ação, motivo, resultado e duração. Datadog
-documenta atributos reservados e o uso de convenções de nome, tipo e aliases.
-W3C Trace Context define propagação HTTP, formatos de IDs e limites de
-privacidade para contexto distribuído. [ECS Event](https://www.elastic.co/docs/reference/ecs/ecs-event),
-[ECS Log](https://www.elastic.co/docs/reference/ecs/ecs-log),
-[ECS Tracing](https://www.elastic.co/docs/reference/ecs/ecs-tracing),
-[ECS Base](https://www.elastic.co/docs/reference/ecs/ecs-base),
-[ECS Service](https://www.elastic.co/docs/reference/ecs/ecs-service),
-[Datadog Attributes and Naming](https://docs.datadoghq.com/logs/log_configuration/attributes_naming_convention/)
-e [W3C Trace Context](https://www.w3.org/TR/trace-context/).
-
-| Conceito EKOM | OpenTelemetry | ECS | Datadog |
-|---|---|---|---|
-| Instante civil | `Timestamp` | `@timestamp` | data do evento conforme mapeamento do produtor |
-| Severidade | `SeverityText` e, se presente, `SeverityNumber` | `log.level` | `status`, com mapeamento de níveis |
-| Origem | recurso `service.name` e componente em atributo próprio | `service.name` e componente em campo documentado | `service` e componente em atributo próprio |
-| Classe do evento | `EventName` | mapeamento explícito, por exemplo `event.code` | atributo próprio |
-| Correlação de trace | `TraceId` e `SpanId` | `trace.id` e `span.id` | `trace_id` com codificação aceita pelo destino |
-| Resultado, motivo e duração | atributos, com `error.type` para categoria técnica | `event.outcome` nos valores aceitos, `event.reason`, `event.duration` em nanossegundos | atributos tipados, com unidade explícita no mapeamento |
-
-O mapeamento preserva os valores EKOM sem equivalente direto, como `refused`
-e `skipped`, em atributo próprio. A representação monotônica permanece
-relativa quando não houver ancoragem civil confiável. O produtor deve
-preservar essas distinções mesmo quando a exportação for acrescentada depois.
+OpenTelemetry, Elastic Common Schema e Datadog ilustram o valor diagnóstico
+de informação temporal, severidade, origem, contexto e resultado. Suas
+convenções são referências informativas de qualidade diagnóstica. A escolha
+de integração fica no projeto. [OpenTelemetry Logs Data Model](https://opentelemetry.io/docs/specs/otel/logs/data-model/),
+[Elastic Common Schema](https://www.elastic.co/docs/reference/ecs/ecs-event)
+e [Datadog — Attributes and Aliasing](https://docs.datadoghq.com/logs/log_configuration/attributes_naming_convention/).

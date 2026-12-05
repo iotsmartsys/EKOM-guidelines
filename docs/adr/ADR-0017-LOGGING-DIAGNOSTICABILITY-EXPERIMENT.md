@@ -1,60 +1,53 @@
-# ADR-0017 — Logging e diagnosticabilidade na Revisão
+# ADR-0017 — Logging e diagnosticabilidade
 
-**Estado:** Proposta experimental registrada. Promoção pendente.
+**Estado:** Decisões aprovadas para evolução documental experimental. Piloto e promoção pendentes.
 
 **Data:** 2026-12-05
 
-**Revisão resultante:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r1
+**Revisão resultante:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r2
 
-**Autoridade:** ordem de engenharia do Arquiteto para a evolução experimental
+**Autoridade:** ordem de engenharia do Arquiteto para a revisão r2
 
 **ADRs relacionadas:** ADR-0003, ADR-0006, ADR-0009, ADR-0010, ADR-0015 e ADR-0016
 
 ## Contexto
 
-A ordem de engenharia torna a diagnosticabilidade um atributo verificável de
-qualidade. A EKOM 5.0 já governa tratamento de falhas, fontes normativas,
-evidência e Revisão, e deixa formato e particularidades de logging ao contrato
-local. Eventos insuficientes podem deixar uma implementação funcionalmente
-correta sem meios de explicar uma falha, recusa, espera ou operação omitida.
+A r1 introduziu padrão central, matriz e gate, com um contrato lógico tipado
+inspirado em OpenTelemetry e validação por campos normalizados. A ordem da
+r2 aprova cinco decisões que delimitam a responsabilidade de engenharia e
+priorizam a utilidade das informações para diagnóstico humano. A avaliação
+original segue registrada no [RUN-001](../reports/ekom-5.1-logging-diagnosticability/validation/run-001.md).
 
 ## Decisão
 
-A ordem aprovou padrão central de logging, matriz de cobertura diagnóstica e
-gate de conformidade na Revisão existente. Esta revisão registra as seguintes
-escolhas de engenharia.
-
-- Um contrato lógico tipado, inspirado no OpenTelemetry, admite representações
-  locais determinísticas, inclusive códigos compactos e tempo monotônico em
-  ambientes restritos. Identificadores de classe, motivo e execução têm
-  semânticas distintas. A correlação HTTP usa W3C Trace Context quando
-  suportada. [Logging Engineering Standard](../LOGGING-ENGINEERING-STANDARD.md).
-- O contrato local aprovado parametriza vocabulário, mapeamentos, limites e
-  meios de verificação. A especificação identifica os cenários e os critérios
-  da tarefa. A habilitação experimental usa a decisão e a qualificação
-  existentes. [Aplicação no método](../EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental).
-- A matriz demonstra cobertura no relatório de implementação. A Revisão
-  registra o gate no relatório de revisão e usa os retornos existentes.
-  A via curta conserva sua validação proporcional conforme a ordem.
-  [Matriz e gate](../LOGGING-COMPLIANCE.md).
-- O alcance em legado segue as fronteiras diagnósticas afetadas e exige
-  preservar a capacidade anterior relevante. A verificação usa evidência
-  capturável no produtor. A operação da plataforma permanece sob a arquitetura
-  e a governança próprias.
+| ID | Decisão arquitetural | Aplicação na r2 |
+|---|---|---|
+| DA-01 | A obrigação decorre de condição objetiva do comportamento. O Implementador identifica condições. Exceção exige decisão expressa do Arquiteto. | A matriz e o gate registram conformidade, não aplicabilidade, não conformidade, conformidade não demonstrada e exceção autorizada. |
+| DA-02 | A responsabilidade inclui produção das informações e entrega à interface de logging. O processamento posterior cabe à parte responsável pelo mecanismo. Auditoria segue os requisitos do projeto. | O padrão verifica a fronteira do produtor. Garantias de entrega ou persistência, detecção de perda, buffering, saturação, descarte e infraestrutura ficam fora da obrigação. |
+| DA-03 | O padrão governa relevância, clareza, completude e utilidade diagnóstica. A mensagem usa linguagem natural. Atributos estruturados podem complementar. | As condições e os critérios incidem nas informações. Estruturas, nomes, tipos, serializações, formatos e interoperabilidade são escolhas locais. OpenTelemetry, ELK e Datadog são referências informativas. |
+| DA-04 | Cada aplicação mantém seu padrão de logging conforme contrato de engenharia e precedentes. A aplicação pode usar seus documentos existentes. | As convenções locais devem comportar as informações obrigatórias. Um contrato específico de logging é dispensável. O catálogo de erros conhecidos evolui incrementalmente. |
+| DA-05 | Os critérios vigentes de revisão independente continuam valendo integralmente. | O gate integra a validação da via curta ou a Revisão técnica existente, conforme o fluxo que já se aplica. Logging não cria gatilho de revisão independente. |
 
 ## Consequências
 
-O Implementador passa a demonstrar cobertura diagnóstica no recorte habilitado.
-O Revisor pode identificar falta de cobertura mesmo diante de sucesso
-funcional. A captura e o exame de evidências adicionam custo proporcional ao
-fluxo, com reuso de relatórios e testes contratados. Relógios sem referência
-civil preservam a reconstrução local. Diagnóstico distribuído depende de
-vínculo comprovável entre origens e deve declarar a fronteira observável.
+O Implementador demonstra cobertura no recorte habilitado e mantém o
+catálogo quando introduzir ou identificar erros conhecidos dentro da sua
+atuação. A verificação examina o que pode ser explicado a partir do registro
+e de seu contexto relevante. O método reutiliza evidências, relatórios e
+retornos que já existem. Em alvos sem relógio civil confiável, uma
+referência temporal relativa utilizável permite localizar ocorrências no
+domínio observado. As obrigações diagnósticas de auditoria, quando existirem,
+vêm das fontes próprias do projeto.
+
+- [Logging Engineering Standard](../LOGGING-ENGINEERING-STANDARD.md)
+- [Diagnostic Coverage Matrix e Logging Compliance Gate](../LOGGING-COMPLIANCE.md)
+- [Integração experimental ao método](../EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental)
 
 ## Critério de reavaliação
 
-O [RUN-001](../reports/ekom-5.1-logging-diagnosticability/validation/run-001.md)
-registra cinco exercícios sintéticos, seus limites e as decisões pendentes.
-O Arquiteto decide escopo de eventual piloto, suficiência da evidência e
-promoção. Custos em projetos reais e a eficácia da Revisão independente
-continuam hipóteses a confrontar.
+O [RUN-002](../reports/ekom-5.1-logging-diagnosticability/validation/run-002.md)
+registra o confronto documental, os controles sintéticos e as limitações.
+Um piloto em recorte autorizado deve observar a utilidade das mensagens,
+o custo de produzir e verificar a cobertura e a viabilidade em aplicações
+de servidor e dispositivos embarcados. A autorização de piloto e eventual
+promoção são decisões expressas do Arquiteto.

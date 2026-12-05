@@ -711,26 +711,29 @@ Norma detalhada: [Repository Readiness](REPOSITORY-READINESS.md).
 
 ## Logging e Diagnosticabilidade — EKOM 5.1 Experimental
 
-**Estado:** experimental, r1. A EKOM 5.0 permanece vigente.
+**Estado:** experimental, r2. A EKOM 5.0 permanece vigente.
 
 **EXP-LOG-001 — Aplicação.** O Arquiteto pode habilitar esta revisão para
 software novo e manutenção de software em escopo delimitado, com decisão
 rastreável, referência versionada ao
 [Logging Engineering Standard](LOGGING-ENGINEERING-STANDARD.md) no contrato
 de engenharia aprovado e Repository Readiness válida para a revisão e seu
-alcance. Use os registros existentes de contrato e qualificação. Para
-verificar a aplicabilidade, confronte essas fontes com a ordem e o recorte
-da tarefa, incluindo a baseline diagnóstica material. A promoção geral para
-versão oficial é decisão distinta e expressa do Arquiteto.
+alcance. Use os registros existentes de contrato e qualificação. O padrão de
+logging da aplicação decorre do contrato e dos precedentes existentes.
+Para verificar a aplicabilidade, confronte essas fontes com a ordem, o
+comportamento no recorte e a baseline diagnóstica afetada. Exceções a
+obrigações aplicáveis exigem decisão expressa do Arquiteto. A promoção geral
+para versão oficial é decisão distinta e expressa do Arquiteto.
 
 | Estágio existente | Aplicação no recorte habilitado |
 |---|---|
-| Autoria | O Autor referencia o padrão e o contrato local, relaciona cenários e critérios aplicáveis e explicita testes a criar ou alterar quando necessários. |
+| Autoria | O Autor referencia o padrão e o contrato de engenharia, relaciona cenários e critérios aplicáveis e explicita testes a criar ou alterar quando necessários. |
 | Análise de Implementabilidade | O Analista verifica suficiência e plausibilidade da implementação e da verificação previstas. Evidência de emissão fica para os estágios que a produzem e confrontam, salvo quando imprescindível à decisão de implementabilidade. |
-| Implementação | O Implementador identifica os requisitos aplicáveis, implementa a cobertura e registra a Diagnostic Coverage Matrix no relatório existente. |
+| Implementação | O Implementador identifica as condições presentes, produz e entrega as informações à interface de logging, mantém o catálogo de erros conhecidos no recorte e registra a Diagnostic Coverage Matrix no relatório existente. |
 | Revisão | O Revisor aplica o Logging Compliance Gate no relatório existente e encaminha não conformidades e limitações pelos retornos do quarto estágio. |
 
-A [matriz e o gate](LOGGING-COMPLIANCE.md) definem critérios, oráculos e
-verificação proporcional, inclusive na via curta quando cabível. As
-permissões para criar e executar testes, o limite de escopo e a autoridade
-sobre o aceite seguem o método vigente.
+Na via curta, o Consultor aplica o Logging Compliance Gate na validação da
+ordem e registra evidência proporcional no registro existente. Os critérios de
+revisão independente, as permissões para criar e executar testes, o limite
+de escopo e a autoridade sobre o aceite seguem o método vigente.
+[Matriz e gate](LOGGING-COMPLIANCE.md).

@@ -64,7 +64,8 @@ ou precedente contraditório não justificam desvio. Não aprove contrato inferi
 
 ## Logging e diagnosticabilidade no escopo experimental
 
-Aplique o [Logging Compliance Gate](../docs/LOGGING-COMPLIANCE.md#logging-compliance-gate)
-na Revisão. Confronte de forma independente aplicabilidade, implementação e
-evidências. Use IDs normativos nos achados, inclusive quando a cobertura
-diagnóstica obrigatória faltar em uma implementação funcionalmente correta.
+Na Revisão prevista pelo método, confronte aplicabilidade, implementação e
+evidências. Aplique os critérios vigentes de independência e challenge.
+Use IDs normativos nos achados, inclusive quando a cobertura diagnóstica
+obrigatória faltar em uma implementação funcionalmente correta.
+[Logging Compliance Gate](../docs/LOGGING-COMPLIANCE.md#logging-compliance-gate).

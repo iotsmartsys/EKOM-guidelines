@@ -50,13 +50,11 @@ ordinária não autoriza reescrita nem operações externas de remediação.
 <TRATAMENTO, PROPAGACAO, OBSERVABILIDADE E DADOS PROIBIDOS>
 
 Se o Arquiteto decidir adotar EKOM 5.1 Experimental nesse escopo, referencie
-o `docs/LOGGING-ENGINEERING-STANDARD.md` da raiz EKOM e a revisão fixada.
-Declare o alcance e a decisão humana, os catálogos ou precedentes autorizados,
-o mapa tipado para o contrato lógico, os limites de tempo, volume e recursos
-aplicáveis, as regras locais de correlação e a política de dados permitidos e
-proibidos. Declare perfis de nível e meios de captura e verificação
-independentes de fornecedor. Indique a norma e o discriminador de auditoria
-quando aplicáveis. Use referências para regras já aprovadas.
+o `docs/LOGGING-ENGINEERING-STANDARD.md` da raiz EKOM, a revisão fixada,
+o alcance e a decisão humana. Use o contrato de engenharia e os
+precedentes existentes de logging. Referencie a localização do catálogo
+de erros conhecidos e as regras de proteção de informações existentes.
+Requisitos de auditoria seguem as fontes próprias do projeto.
 
 ## Tecnologias e abstrações
 

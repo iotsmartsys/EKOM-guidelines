@@ -109,8 +109,9 @@ constitui aprovação de comportamento.
 - `<VALIDAÇÕES HUMANAS OU DE HARDWARE RESERVADAS À ETAPA POSTERIOR>`.
 
 Em escopo habilitado para logging experimental, relacione os critérios aos
-IDs aplicáveis do padrão e explicite marcos, resultado observável e meio de
-captura. Registre aqui os testes que a mudança exigir criar ou alterar.
+IDs aplicáveis do padrão e explicite cenários, informações esperadas e
+resultados observáveis. Registre aqui os testes que a mudança exigir criar
+ou alterar.
 
 O build canônico dos entregáveis construíveis afetados é obrigação transversal
 do Implementador e não precisa ser autorizado ou repetido nesta especificação.

@@ -141,8 +141,11 @@ retomada. Durante execução, siga regras imperativas antes dos exemplos.
 
 ## Logging e diagnosticabilidade no escopo experimental
 
-Identifique e implemente as obrigações aplicáveis do
+Identifique as condições aplicáveis, produza as informações diagnósticas e
+entregue-as à interface de logging conforme o padrão da aplicação. Mantenha
+o catálogo para os erros conhecidos introduzidos ou identificados no recorte.
+Exceções exigem decisão expressa do Arquiteto.
 [Logging Engineering Standard](../docs/LOGGING-ENGINEERING-STANDARD.md).
-Produza evidências e registre a
-[Diagnostic Coverage Matrix](../docs/LOGGING-COMPLIANCE.md#diagnostic-coverage-matrix)
-no relatório de implementação.
+
+Registre a evidência na seção de conformidade do relatório de implementação.
+[Diagnostic Coverage Matrix](../docs/LOGGING-COMPLIANCE.md#diagnostic-coverage-matrix).
