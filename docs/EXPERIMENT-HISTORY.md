@@ -894,3 +894,14 @@ com seus relatórios originais preservados. O
 [RUN-003](reports/ekom-5.1-logging-diagnosticability/validation/run-003.md)
 distingue a ocorrência histórica descrita pelo Arquiteto dos cenários
 reproduzidos no piloto e registra a validação do exemplo em C#.
+
+## 37. Logging e diagnosticabilidade — Piloto 001 no Smart ID
+
+O Arquiteto considerou atingido o objetivo diagnóstico do Piloto 001. No
+relato da ocorrência, os logs da r3 identificaram a referência a
+`created_at` rejeitada pelo MySQL e explicaram o que ocorreu após a falha.
+O ensaio controlado da v0.2 usou a implementação `ae52263` e documentou
+outro caso de coluna ausente na mesma escrita. O aceite técnico definitivo
+continua pendente. O registro reúne as evidências, os aprendizados e as
+condições para futuras aplicações da r3.
+[Registro do Piloto 001](reports/ekom-5.1-logging-diagnosticability/validation/pilot-001.md).
