@@ -2,7 +2,7 @@
 
 **Classe da fonte:** Normativa no escopo experimental habilitado
 
-**Revisão:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r2
+**Revisão:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r3
 
 **Estado:** experimental. A EKOM 5.0 é a versão oficial vigente.
 
@@ -31,7 +31,7 @@ testar comportamento funcional.
 | ID e critério local | Condição e cenário | Resultado esperado | Evidência e resultado obtido | Situação |
 |---|---|---|---|---|
 | LOG-006 | Rotina de exportação adiada porque a unidade está ocupada | O registro informa a operação, o motivo e o adiamento. O arquivo ainda não foi criado. | Captura sanitizada e verificação do estado do arquivo na mesma execução. | Conforme |
-| LOG-008 | Atualização faz uma única tentativa e encerra o fluxo sem alternativa ou mudança de estado operacional | Condição de retentativa, alternativa, degradação ou recuperação ausente. | Fluxo e contrato da atualização consultados. | Não aplicável |
+| LOG-007 e LOG-008 | Falha de gravação desvia a execução para rollback | A captura identifica a falha e os detalhes técnicos seguros, mostra a tentativa de rollback e informa o resultado que pôde ser confirmado. | Captura sanitizada e confronto com o comando executado, o retorno do rollback e o estado observável. | Conforme |
 
 **Verificação.** Confronte o inventário de obrigações com o comportamento e
 as fontes aplicáveis, independentemente do que já consta na matriz. Um ID ou
@@ -70,9 +70,13 @@ mudança governada pelo padrão experimental.
 Avalie a capacidade de uma pessoa identificar o fato, o contexto, a origem
 e a severidade e, quando aplicável, explicar motivo, consequência, próxima
 ação e recurso. Confira também os cenários obrigatórios, o catálogo, a
-preservação da capacidade existente e a segurança da informação. Registre
-achados por ID, cenário, fonte, efeito e situação, com profundidade
-proporcional ao risco.
+preservação da capacidade existente e a segurança da informação. Quando os
+cenários aplicáveis incluírem falha técnica, confira os detalhes seguros da
+exceção e do comando e reconstrua o tratamento observado até o desfecho ou
+até o ponto em que ele se torna indeterminado. Use a mesma evidência para
+verificar a distinção entre ação prevista, execução e resultado. Registre
+achados por ID, cenário, fonte, efeito e situação, com profundidade proporcional
+ao risco.
 
 | Situação | Condição verificável | Registro no fluxo vigente |
 |---|---|---|

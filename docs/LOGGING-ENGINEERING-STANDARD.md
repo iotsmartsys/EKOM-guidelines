@@ -2,7 +2,7 @@
 
 **Classe da fonte:** Normativa no escopo experimental habilitado
 
-**Revisão:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r2
+**Revisão:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r3
 
 **Estado:** experimental. A EKOM 5.0 é a versão oficial vigente.
 
@@ -26,6 +26,38 @@ persistência e demais operações. Garantias de entrega ou persistência e
 mecanismos de detecção de perda estão fora deste padrão. A auditoria segue os
 requisitos próprios do projeto. A aplicação no fluxo vigente está descrita no
 [método experimental](EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental).
+
+## Como construir a narrativa da execução
+
+Software pode falhar. Em produção, quem sustenta o software precisa identificar
+o que aconteceu, por que aconteceu e quais foram as consequências. O logging
+ajuda a entender o comportamento, explicar decisões de negócio e investigar
+falhas com menos dependência de debugging e do código-fonte. A capacidade de
+comunicar uma falha com precisão contribui para a confiabilidade do software.
+
+Durante a implementação, comece com cobertura narrativa suficiente para
+acompanhar o fluxo e refine-a durante o desenvolvimento e o uso. Considere o
+início, as etapas relevantes, validações e resultados, decisões e motivos,
+operações com dependências, impedimentos, exceções, desvios, recuperação ou
+interrupção e o resultado final. Escolha marcos que mudem o entendimento da
+execução. A granularidade depende do cenário e dos limites locais do produtor.
+
+Releia o conjunto de registros da execução com estas perguntas:
+
+1. Quando aconteceu?
+2. Em qual parte do software aconteceu?
+3. O que estava sendo executado?
+4. Qual condição ou decisão determinou o comportamento?
+5. Qual foi o erro efetivamente reportado, quando existente?
+6. Para onde a execução foi desviada depois da falha?
+7. O que aconteceu depois?
+8. Qual foi o resultado final?
+9. Por que uma operação esperada deixou de ser realizada?
+
+Use as perguntas para orientar a narrativa como um todo. Em cada mensagem,
+inclua o contexto que ajude a entender aquele evento e omita campos vazios ou
+repetidos sem função diagnóstica. As condições verificáveis a seguir definem as
+informações obrigatórias no recorte. Veja o [exemplo executável de integração com ERP](examples/logging-narrativo-erp/README.md).
 
 ## Requisitos e critérios de verificação
 
@@ -152,15 +184,33 @@ dependência envolvida e o motivo conhecido. Quando houver propagação, registr
 na outra fronteira se ela acrescentar resultado ou consequência diagnóstica
 distinta. Preserve a distinção entre falha técnica e recusa esperada.
 
+Quando a falha lançar uma exceção, preserve as informações diagnósticas
+disponíveis, pertinentes e seguras, conforme LOG-012. Inclua, conforme
+aplicável, tipo, mensagem original com sanitização quando necessária, stack
+trace, exceções internas, códigos nativos, contexto da operação interrompida
+e comando ou instrução relevante. Em falha de banco de dados, inclua a
+instrução SQL relevante quando disponível, preservando sua estrutura e os
+identificadores seguros úteis ao diagnóstico e omitindo valores sensíveis.
+Uma instrução parametrizada pode oferecer esse contexto sem os valores
+vinculados. Preserve os detalhes seguros da exceção, mesmo quando outro
+trecho precise ser removido. Quando uma informação diagnóstica relevante for
+inacessível ou precisar ser omitida integralmente por proteção, indique essa
+limitação na evidência da verificação.
+
 **Verificação.** Provoque a falha, confira etapa, dependência aplicável,
 motivo e consequência contra o comportamento observado e localize o erro
-catalogado quando aplicável. Quando a recusa for um comportamento suportado,
-compare as duas ocorrências e verifique se são distinguíveis.
+catalogado quando aplicável. Confronte os detalhes técnicos entregues com a
+exceção e o comando efetivamente observados. Verifique que a sanitização
+preserva os elementos seguros necessários para investigar a causa. Quando a
+recusa for um comportamento suportado, compare as duas ocorrências e verifique
+se são distinguíveis.
 
 ### LOG-008 — Retentativa, alternativa, degradação e recuperação
 
 **Aplicabilidade.** O fluxo decide retentar, aciona uma alternativa, entra
-em degradação ou sai desse estado por política ou comportamento afetado.
+em degradação ou sai desse estado por política ou comportamento afetado. Também
+se aplica quando uma falha ou interrupção produz um caminho de tratamento
+observável que muda ou explica a continuidade ou o resultado da operação.
 
 **Regra.** Registre a decisão ou transição, o fato conhecido que a provocou e
 a resposta prevista. Em retentativa, indique a próxima tentativa e, quando
@@ -169,9 +219,19 @@ Registre o resultado observado da política, como esgotamento, restauração ou
 cancelamento. Ocorrências equivalentes podem compartilhar registro se a
 informação resultante ainda explicar o comportamento.
 
-**Verificação.** Induza recuperação ou acionamento da alternativa e, quando
-previstos, esgotamento ou cancelamento. Reconstitua a decisão e seu resultado
-a partir da captura e compare com a política executada.
+Após falha ou interrupção, registre os passos relevantes do caminho percorrido,
+como captura ou propagação da exceção, rollback, retentativa, recuperação,
+compensação, fallback, continuidade ou encerramento. Identifique o que está
+previsto, o que chegou a ser executado e o resultado observado. Se o produtor
+desconhece o resultado de uma ação relevante, indique que ele permanece
+indeterminado.
+
+**Verificação.** Exercite os caminhos de recuperação, alternativa,
+esgotamento ou cancelamento que o fluxo prevê. Reconstitua a decisão e seu
+resultado a partir da captura e compare com a política executada. Em
+tratamento de falha, confronte a ação anunciada, a ação observada e seu
+desfecho com a execução, incluindo um resultado indeterminado quando esse
+cenário for alcançável.
 
 ### LOG-009 — Vínculo entre ocorrências
 
@@ -212,8 +272,10 @@ evidência produzida ou versionada no recorte.
 **Regra.** Exclua credenciais, segredos, tokens, chaves, dados pessoais
 sensíveis e outras informações vedadas pelo projeto. Selecione ou sanitize
 antes da emissão os dados derivados de entradas, recursos e exceções. Use
-referências seguras que preservem o diagnóstico aplicável. As evidências
-seguem também a [regra 8.0 da EKOM 5.0](EKOM-METHOD.md#80-informações-sensíveis-não-são-versionadas).
+referências seguras que preservem o diagnóstico aplicável. Proteja também
+dados pessoais cuja divulgação seja indevida, inclusive quando aparecerem
+em mensagens internas, parâmetros de comandos ou detalhes do mecanismo. As
+evidências seguem também a [regra 8.0 da EKOM 5.0](EKOM-METHOD.md#80-informações-sensíveis-não-são-versionadas).
 
 **Verificação.** Inspecione os caminhos dos dados relevantes e exercite
 entradas com marcadores sintéticos, inclusive caminhos de falha que possam

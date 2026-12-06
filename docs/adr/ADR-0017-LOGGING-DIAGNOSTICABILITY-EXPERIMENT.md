@@ -1,12 +1,12 @@
 # ADR-0017 — Logging e diagnosticabilidade
 
-**Estado:** Decisões aprovadas para evolução documental experimental. Piloto e promoção pendentes.
+**Estado:** Decisões aprovadas para evolução documental experimental. R3 autorizada. Nova aplicação ao Smart ID e promoção dependem de decisão do Arquiteto.
 
 **Data:** 2026-12-05
 
-**Revisão resultante:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r2
+**Revisões:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r2 e r3
 
-**Autoridade:** ordem de engenharia do Arquiteto para a revisão r2
+**Autoridade:** ordens de engenharia do Arquiteto para as revisões r2 e r3
 
 **ADRs relacionadas:** ADR-0003, ADR-0006, ADR-0009, ADR-0010, ADR-0015 e ADR-0016
 
@@ -43,11 +43,29 @@ vêm das fontes próprias do projeto.
 - [Diagnostic Coverage Matrix e Logging Compliance Gate](../LOGGING-COMPLIANCE.md)
 - [Integração experimental ao método](../EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental)
 
+## Complemento da r3
+
+A ordem da r3 incorpora a construção narrativa durante a implementação. O
+Implementador usa os marcos do fluxo para explicar o que o software fez, por
+que tomou determinada decisão e como prosseguiu depois de uma falha. A r3
+explicita a preservação do diagnóstico técnico seguro e a comunicação do
+caminho de tratamento, inclusive quando seu resultado permanecer indeterminado.
+As decisões DA-01 a DA-05 e seus complementos continuam aplicáveis.
+
+O [RUN-003](../reports/ekom-5.1-logging-diagnosticability/validation/run-003.md)
+rastreia as alterações, o Piloto 001 e o exemplo executável em C#. O exemplo
+tem caráter informativo. A autorização da r3 abrange a evolução do
+experimento. A reaplicação ao Smart ID depende de ordem posterior.
+
 ## Critério de reavaliação
 
 O [RUN-002](../reports/ekom-5.1-logging-diagnosticability/validation/run-002.md)
 registra o confronto documental, os controles sintéticos e as limitações.
-Um piloto em recorte autorizado deve observar a utilidade das mensagens,
-o custo de produzir e verificar a cobertura e a viabilidade em aplicações
-de servidor e dispositivos embarcados. A autorização de piloto e eventual
-promoção são decisões expressas do Arquiteto.
+Em recortes autorizados, observe a facilidade de reconstruir fluxos, identificar
+falhas, entender decisões e explicar operações impedidas. Observe também a
+necessidade de recorrer a debugging e ao código-fonte, a autonomia da
+sustentação, o esforço de implementação e a relevância da informação obtida.
+Esses indicadores são experimentais e qualitativos. A utilidade das mensagens,
+o custo de produzir e verificar a cobertura e a viabilidade em servidor e
+dispositivos embarcados dependem de evidência prática. A autorização de nova
+aplicação e eventual promoção são decisões expressas do Arquiteto.

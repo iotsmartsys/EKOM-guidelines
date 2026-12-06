@@ -883,3 +883,14 @@ independente da r1. O RUN-002 registra a classificação individual e a
 reavaliação dos cinco controles originais.
 [Decisões r2](adr/ADR-0017-LOGGING-DIAGNOSTICABILITY-EXPERIMENT.md) e
 [RUN-002](reports/ekom-5.1-logging-diagnosticability/validation/run-002.md#tratamento-da-revisão-independente-da-r1).
+
+A **r3** incorpora observações do Piloto 001 no Smart ID e a prática de
+engenharia apresentada pelo Arquiteto. A orientação acompanha o fluxo desde
+o início até o resultado e explicita os detalhes técnicos seguros e o
+tratamento observado após falhas. A revisão mantém o recorte experimental e
+os critérios da r2, com refinamentos nos critérios existentes de falha e
+continuidade. A baseline documental r2 permanece no commit `a20345b419fd`,
+com seus relatórios originais preservados. O
+[RUN-003](reports/ekom-5.1-logging-diagnosticability/validation/run-003.md)
+distingue a ocorrência histórica descrita pelo Arquiteto dos cenários
+reproduzidos no piloto e registra a validação do exemplo em C#.

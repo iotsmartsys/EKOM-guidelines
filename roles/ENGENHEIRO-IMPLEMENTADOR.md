@@ -142,9 +142,12 @@ retomada. Durante execução, siga regras imperativas antes dos exemplos.
 ## Logging e diagnosticabilidade no escopo experimental
 
 Identifique as condições aplicáveis, produza as informações diagnósticas e
-entregue-as à interface de logging conforme o padrão da aplicação. Mantenha
-o catálogo para os erros conhecidos introduzidos ou identificados no recorte.
-Exceções exigem decisão expressa do Arquiteto.
+entregue-as à interface de logging conforme o padrão da aplicação. Durante a
+implementação, registre os marcos e decisões que explicam a execução, preserve
+o contexto técnico seguro das exceções e descreva o tratamento efetivamente
+percorrido após falhas. Mantenha o catálogo para os erros conhecidos
+introduzidos ou identificados no recorte. Exceções normativas exigem decisão
+expressa do Arquiteto.
 [Logging Engineering Standard](../docs/LOGGING-ENGINEERING-STANDARD.md).
 
 Registre a evidência na seção de conformidade do relatório de implementação.

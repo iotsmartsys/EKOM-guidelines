@@ -711,7 +711,7 @@ Norma detalhada: [Repository Readiness](REPOSITORY-READINESS.md).
 
 ## Logging e Diagnosticabilidade — EKOM 5.1 Experimental
 
-**Estado:** experimental, r2. A EKOM 5.0 permanece vigente.
+**Estado:** experimental, r3. A EKOM 5.0 permanece vigente.
 
 **EXP-LOG-001 — Aplicação.** O Arquiteto pode habilitar esta revisão para
 software novo e manutenção de software em escopo delimitado, com decisão
@@ -729,11 +729,11 @@ para versão oficial é decisão distinta e expressa do Arquiteto.
 |---|---|
 | Autoria | O Autor referencia o padrão e o contrato de engenharia, relaciona cenários e critérios aplicáveis e explicita testes a criar ou alterar quando necessários. |
 | Análise de Implementabilidade | O Analista verifica suficiência e plausibilidade da implementação e da verificação previstas. Evidência de emissão fica para os estágios que a produzem e confrontam, salvo quando imprescindível à decisão de implementabilidade. |
-| Implementação | O Implementador identifica as condições presentes, produz e entrega as informações à interface de logging, mantém o catálogo de erros conhecidos no recorte e registra a Diagnostic Coverage Matrix no relatório existente. |
+| Implementação | O Implementador identifica as condições presentes, constrói a narrativa das etapas, decisões, falhas e resultados, entrega as informações à interface de logging, mantém o catálogo de erros conhecidos no recorte e registra a Diagnostic Coverage Matrix no relatório existente. |
 | Revisão | O Revisor aplica o Logging Compliance Gate no relatório existente e encaminha não conformidades e limitações pelos retornos do quarto estágio. |
 
 Na via curta, o Consultor aplica o Logging Compliance Gate na validação da
 ordem e registra evidência proporcional no registro existente. Os critérios de
 revisão independente, as permissões para criar e executar testes, o limite
 de escopo e a autoridade sobre o aceite seguem o método vigente.
-[Matriz e gate](LOGGING-COMPLIANCE.md).
+[Matriz e gate](LOGGING-COMPLIANCE.md) e [exemplo executável](examples/logging-narrativo-erp/README.md).
