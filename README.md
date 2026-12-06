@@ -205,7 +205,8 @@ técnicos seguros e o registro de como a operação prosseguiu após uma falha.
 A EKOM 5.0 segue oficial.
 [Recorte de adoção](docs/EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental),
 [padrão](docs/LOGGING-ENGINEERING-STANDARD.md),
-[exemplo em C#](docs/examples/logging-narrativo-erp/README.md) e
+[exemplo de ERP](docs/examples/logging-narrativo-erp/README.md),
+[exemplos por componente e cenário](docs/examples/logging-narrativo-componentes/README.md) e
 [validação da r3](docs/reports/ekom-5.1-logging-diagnosticability/validation/run-003.md).
 
 As hipóteses da EKOM são continuamente confrontadas com experimentos reais.

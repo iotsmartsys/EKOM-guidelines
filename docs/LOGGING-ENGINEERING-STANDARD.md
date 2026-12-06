@@ -57,7 +57,9 @@ Releia o conjunto de registros da execução com estas perguntas:
 Use as perguntas para orientar a narrativa como um todo. Em cada mensagem,
 inclua o contexto que ajude a entender aquele evento e omita campos vazios ou
 repetidos sem função diagnóstica. As condições verificáveis a seguir definem as
-informações obrigatórias no recorte. Veja o [exemplo executável de integração com ERP](examples/logging-narrativo-erp/README.md).
+informações obrigatórias no recorte. Veja o
+[exemplo executável de integração com ERP](examples/logging-narrativo-erp/README.md) e os
+[exemplos por componente e cenário](examples/logging-narrativo-componentes/README.md).
 
 ## Requisitos e critérios de verificação
 

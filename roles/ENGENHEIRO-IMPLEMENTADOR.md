@@ -141,6 +141,15 @@ retomada. Durante execução, siga regras imperativas antes dos exemplos.
 
 ## Logging e diagnosticabilidade no escopo experimental
 
+Quando o padrão experimental for aplicável, a consulta aos exemplos de logging
+narrativo é obrigatória. Adapte a abordagem ao contexto da implementação.
+Escolha os marcos, o contexto e a granularidade pelo que explica o
+comportamento. O padrão normativo determina as obrigações. Arquitetura,
+tecnologia, biblioteca, nomenclatura e quantidade de registros são escolhas
+do projeto.
+[Exemplo de ERP](../docs/examples/logging-narrativo-erp/README.md) e
+[exemplos por componente e cenário](../docs/examples/logging-narrativo-componentes/README.md).
+
 Identifique as condições aplicáveis, produza as informações diagnósticas e
 entregue-as à interface de logging conforme o padrão da aplicação. Durante a
 implementação, registre os marcos e decisões que explicam a execução, preserve

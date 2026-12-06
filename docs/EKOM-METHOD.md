@@ -736,4 +736,6 @@ Na via curta, o Consultor aplica o Logging Compliance Gate na validação da
 ordem e registra evidência proporcional no registro existente. Os critérios de
 revisão independente, as permissões para criar e executar testes, o limite
 de escopo e a autoridade sobre o aceite seguem o método vigente.
-[Matriz e gate](LOGGING-COMPLIANCE.md) e [exemplo executável](examples/logging-narrativo-erp/README.md).
+[Matriz e gate](LOGGING-COMPLIANCE.md),
+[exemplo de ERP](examples/logging-narrativo-erp/README.md) e
+[exemplos por componente e cenário](examples/logging-narrativo-componentes/README.md).
