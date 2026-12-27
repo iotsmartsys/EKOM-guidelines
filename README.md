@@ -324,7 +324,6 @@ docs/
 ├── reports/
 ├── rfc/
 │   ├── REPOSITORY-ENGINEERING-CONTRACT.md
-│   ├── REPOSITORY-ENGINEERING-CONTRACT.md
 │   ├── KNOWLEDGE-MAP.md
 │   └── EKOM-CHANGELOG.md
 └── specs/

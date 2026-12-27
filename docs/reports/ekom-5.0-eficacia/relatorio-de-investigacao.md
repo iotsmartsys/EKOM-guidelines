@@ -1,10 +1,10 @@
 # EKOM 5.0 — Investigação sobre a eficácia do modelo de engenharia
 
-**Data:** 7 de dezembro de 2026  
-**Classe da fonte:** Relatório  
-**Papel:** Investigação do modelo de engenharia  
-**Especificação:** Não se aplica. Objeto da investigação é o modelo EKOM 5.0.  
-**Revisão confrontada:** `d9b46df2dc0d17cf8c48c325cc94225c87c2d53f`  
+**Data:** 7 de dezembro de 2026<br>
+**Classe da fonte:** Relatório<br>
+**Papel:** Investigação do modelo de engenharia<br>
+**Especificação:** Não se aplica. Objeto da investigação é o modelo EKOM 5.0.<br>
+**Revisão confrontada:** `d9b46df2dc0d17cf8c48c325cc94225c87c2d53f`<br>
 **Estado:** Concluído
 
 ## A. Diagnóstico executivo
