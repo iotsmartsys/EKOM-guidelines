@@ -150,9 +150,7 @@ O fluxo de autoria é: intenção → investigação dirigida → rascunho confi
 ordem explícita de escrita → especificação `Draft` → Análise de
 Implementabilidade.
 
-## Repository Engineering Contract e Readiness
+## Repository Engineering Contract
 
-Localize contrato de engenharia, aprovação e readiness do alcance. A autoria
-pode ajudar a preparar repositório ainda não habilitado, mas não substitui
-qualificação. Referencie versão do contrato na especificação, incorpore
-restrições e testes aplicáveis e explicite exceções para decisão humana.
+Localize o contrato aprovado e referencie sua revisão na especificação.
+Incorpore restrições e testes aplicáveis e explicite exceções para decisão humana.

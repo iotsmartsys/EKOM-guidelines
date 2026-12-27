@@ -1,6 +1,6 @@
 # EKOM Guidelines
 
-**Modelo EKOM vigente:** 5.0
+**Modelo EKOM vigente:** 6.0
 
 **Estado:** aprovado e vigente
 
@@ -62,7 +62,7 @@ O EKOM deve começar pequeno. Governança é útil quando acelera decisões, red
 retrabalho ou aumenta confiança; não quando apenas multiplica documentos,
 agentes ou passagens operacionais.
 
-## Princípios da versão 5.0
+## Princípios da versão 6.0
 
 - A especificação é a fonte da verdade, nasce antes do código e possui ciclo de
   vida próprio.
@@ -84,7 +84,7 @@ agentes ou passagens operacionais.
   é preparada separadamente.
 - O fluxo possui quatro estágios: Autoria, Análise de Implementabilidade,
   Implementação e Revisão.
-- Em repositório habilitado por Repository Readiness, análise `Ready` da versão
+- Análise `Ready` da versão
   corrente e ordem explícita do Arquiteto bastam para
   iniciar a Implementação; não existe promoção ou autorização documental
   intermediária.
@@ -202,7 +202,7 @@ se o conjunto é suficiente e qual risco residual aceita.
 **EKOM 5.1 Experimental, r3 — Logging e Diagnosticabilidade.** A revisão
 orienta a construção de uma narrativa da execução, a preservação de detalhes
 técnicos seguros e o registro de como a operação prosseguiu após uma falha.
-A EKOM 5.0 segue oficial.
+A EKOM 6.0 é a versão oficial.
 [Recorte de adoção](docs/EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental),
 [padrão](docs/LOGGING-ENGINEERING-STANDARD.md),
 [exemplo de ERP](docs/examples/logging-narrativo-erp/README.md),
@@ -324,7 +324,7 @@ docs/
 ├── reports/
 ├── rfc/
 │   ├── REPOSITORY-ENGINEERING-CONTRACT.md
-│   ├── REPOSITORY-READINESS.md
+│   ├── REPOSITORY-ENGINEERING-CONTRACT.md
 │   ├── KNOWLEDGE-MAP.md
 │   └── EKOM-CHANGELOG.md
 └── specs/
@@ -334,7 +334,7 @@ docs/
 ## Conteúdo
 
 - [`docs/EKOM-CONCEPT.md`](docs/EKOM-CONCEPT.md): definição, visão, problema e limites.
-- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 5.0.
+- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.0.
 - [`docs/VISION.md`](docs/VISION.md): estado futuro orientado por especificações.
 - [`docs/PRINCIPLES.md`](docs/PRINCIPLES.md): princípios normativos do EKOM.
 - [`docs/GLOSSARY.md`](docs/GLOSSARY.md): vocabulário canônico e termos legados.
@@ -366,22 +366,15 @@ docs/
   guarda estrutural opcional para documentos novos ou alterados.
 - [`templates/`](templates/): ativos reutilizáveis.
 
-## Qualificação obrigatória para adoção
+## Repository Engineering Contract
 
-A EKOM 5.0 exige [Repository Engineering Contract e Repository Readiness](docs/REPOSITORY-READINESS.md).
-Regras explícitas de arquitetura, organização e estilo devem ser fornecidas e
-aprovadas pelo Arquiteto/responsável técnico humano. A IA pode propor; não aprova.
-`Not Ready` bloqueia implementação; `Conditionally Ready` habilita somente
-escopos explicitamente Ready; `Ready` torna o alcance elegível ao workflow.
-A via curta do Consultor também exige qualificação. Concluir a fundação não
-significa estar habilitado a implementar.
+O [Repository Engineering Contract](docs/REPOSITORY-ENGINEERING-CONTRACT.md)
+declara as regras de construção aprovadas pelo Arquiteto ou responsável técnico
+humano. A especificação governa o comportamento da tarefa. A via curta do
+Consultor também observa as regras de construção aplicáveis.
 
-A precedência é especificação da tarefa → contrato aprovado → precedentes
-oficiais → código existente → preferência do implementador. Exceções normativas
-exigem decisão humana explícita. Consulte a [ADR-0016](docs/adr/ADR-0016-REPOSITORY-ENGINEERING-CONTRACT-READINESS.md)
-e o [roteiro do experimento, ainda não executado](docs/experiments/REPOSITORY-READINESS-RUN-001.md).
-A versão 5.0 é major por introduzir esse pré-requisito; adotantes 4.x migram
-deliberadamente, sem certificação retroativa.
+A [ADR-0018](docs/adr/ADR-0018-RETIRE-REPOSITORY-READINESS.md) registra a
+extinção do Repository Readiness na EKOM 6.0.
 
 ## Adoção rápida
 
@@ -390,9 +383,8 @@ deliberadamente, sem certificação retroativa.
 3. O agente aplica
    [`EKOM-LEGACY-ADOPTION-INSTRUCTIONS.md`](templates/EKOM-LEGACY-ADOPTION-INSTRUCTIONS.md).
 4. A fundação instala o roteador `AGENTS.md` e aponta para os perfis EKOM.
-5. O responsável técnico aprova o contrato e habilita o escopo com avaliação
-   de readiness; sem isso, implementação permanece bloqueada. A especificação
-   aplicável governa o comportamento da tarefa no repositório habilitado.
+5. O responsável técnico aprova o contrato de engenharia. A especificação
+   aplicável governa o comportamento da tarefa.
 6. Cada capacidade registra seu relatório e as evidências correspondentes; o
    Arquiteto incorpora decisões normativas e promove estados.
 7. A entrega termina com fontes reconciliadas, commit, push e árvore limpa.
@@ -404,7 +396,7 @@ ou julgamento humano. Orquestração é a coordenação normativa do trabalho pe
 especificação, não uma alegação de automação total. Qualidade e aceleração
 continuam hipóteses a demonstrar em casos reais.
 - [`docs/EKOM-CONCEPT.md`](docs/EKOM-CONCEPT.md): definição, objetivo e limites.
-- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 5.0.
+- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.0.
 - [`docs/VISION.md`](docs/VISION.md): visão e horizonte evolutivo.
 - [`docs/PRINCIPLES.md`](docs/PRINCIPLES.md): princípios normativos.
 - [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md): evolução e versionamento.
@@ -417,7 +409,7 @@ continuam hipóteses a demonstrar em casos reais.
 
 ## Limite atual e horizonte
 
-O EKOM 5.0 não promete substituição do Arquiteto nem autonomia completa de
+O EKOM 6.0 não promete substituição do Arquiteto nem autonomia completa de
 julgamento. A interpretação conservadora da pesquisa pública e dos experimentos
 registrados é que eles ainda não sustentam engenharia de software amplamente
 autônoma, de ponta a ponta, sem supervisão e autoridade humanas. A base pública

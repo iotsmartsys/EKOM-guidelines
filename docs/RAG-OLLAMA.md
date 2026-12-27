@@ -40,7 +40,11 @@ não sustenta uma resposta.
 
 O índice também recupera as fontes de logging da EKOM 5.1 Experimental.
 Confira o estado e a revisão no conteúdo antes de aplicar a orientação ao
-contrato de um adotante. A EKOM 5.0 é a versão oficial vigente.
+contrato de um adotante. A EKOM 6.0 é a versão oficial vigente.
+
+Reindexe a base local ao migrar para a EKOM 6.0. O documento e a decisão
+originais sobre Repository Readiness passam a ser recuperados como evidência
+histórica.
 
 ## Opções
 

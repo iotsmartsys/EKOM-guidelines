@@ -209,10 +209,7 @@ separado em `docs/reports/` e o novo relatório é persistido nesse destino. A
 ordem não precisa antecipar o nome derivado da execução. Parecer somente em chat
 ou ordem estritamente sem escrita é consultivo e não estabelece `Ready` formal.
 
-## Repository Engineering Contract e Readiness
+## Repository Engineering Contract
 
-Registre separadamente a qualificação do repositório, contrato/revisão e alcance
-confrontados. Análise consultiva em repositório não habilitado pode preparar
-adoção, mas não habilita implementação. Lacuna de regra normativa aplicável
-impede afirmar solução conforme. Conditionally Ready é estado exclusivo do
-repositório e não nova classificação da análise da tarefa.
+Registre contrato, revisão, regras e alcance confrontados na análise. Lacuna de
+regra normativa aplicável impede afirmar solução conforme.

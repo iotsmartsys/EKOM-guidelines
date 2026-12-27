@@ -35,7 +35,7 @@
 
 ## Conformidade de construção
 
-<CONTRATO/REVISAO, HABILITACAO DO ESCOPO, REGRAS, EVIDENCIAS E DESVIOS>
+<CONTRATO/REVISAO, REGRAS, EVIDENCIAS E DESVIOS>
 
 Em escopo habilitado para logging experimental, registre aqui o resultado
 do Logging Compliance Gate. Relacione os achados aos IDs normativos, às

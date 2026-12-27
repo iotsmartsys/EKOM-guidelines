@@ -99,8 +99,7 @@ Entregue o resultado autorizado e seu registro material. Não copie prompt,
 conversa, SHA, branch, mensagem de commit ou diário de comandos; o Git preserva
 a linhagem técnica.
 
-## Repository Engineering Contract e Readiness
+## Repository Engineering Contract
 
-Pode levantar regras, propor contrato e avaliar readiness dentro da ordem;
-somente o Arquiteto/responsável técnico humano aprova e habilita o alcance.
-A via curta não dispensa contrato aprovado nem Repository Readiness válida.
+Pode levantar regras e propor contrato dentro da ordem. A aprovação é humana.
+A via curta exige contrato aprovado e observância das regras aplicáveis.

@@ -1548,3 +1548,13 @@ justifica armazenar segredos ou dados confidenciais no histórico.
 **Limites:** esta alteração documental não audita nem saneia históricos dos
 adotantes, não instala scanners e não executa rotação de credenciais. Não há
 alegação de detecção automática ou ausência de informação sensível no legado.
+
+## DD-049 — Extinção do Repository Readiness e EKOM 6.0
+
+**Estado:** decisão aprovada pelo Arquiteto por ordem de engenharia.
+
+A [ADR-0018](adr/ADR-0018-RETIRE-REPOSITORY-READINESS.md) extingue a classificação,
+a avaliação e a habilitação de Repository Readiness. A EKOM 6.0 mantém o
+contrato de engenharia, a análise da versão da especificação e as demais
+verificações próprias de cada atividade. DD-047 e ADR-0016 registram a adoção
+do mecanismo na EKOM 5.0 e são referências históricas quanto à qualificação.

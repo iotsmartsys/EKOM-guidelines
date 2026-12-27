@@ -1,6 +1,6 @@
 # Comando mínimo — perfil EKOM referenciado
 
-**Modelo EKOM:** 5.0
+**Modelo EKOM:** 6.0
 
 **Estado:** vigente
 
@@ -71,9 +71,8 @@ CONFIGURAÇÃO OU OUTRAS OPERAÇÕES DELIMITADAS>`
 
 **Exceções autorizadas pelo Arquiteto:** `<EXCEÇÕES OU NENHUMA>`
 
-## Qualificação do repositório
+## Repository Engineering Contract
 
-Localize contrato/revisão aprovada e Repository Readiness no alcance da tarefa.
-Ausência é pendência, não aprovação implícita. Use as regras comuns EKOM 5.0;
-auditoria somente leitura pode avaliar e propor, mas não aprova nem habilita
-implementação. Not Ready bloqueia implementação também pela via curta.
+Localize a revisão aprovada do contrato e as regras aplicáveis à tarefa.
+Auditoria somente leitura pode apontar lacunas e propor regras. A aprovação
+do contrato cabe ao Arquiteto ou responsável técnico humano.

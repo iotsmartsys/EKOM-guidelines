@@ -56,11 +56,11 @@ Produza resultado da revisão, achados por impacto, evidências, limitações e
 recomendação objetiva. Somente o Arquiteto decide relevância, suficiência das
 evidências, `Done`, reabertura ou integração.
 
-## Repository Engineering Contract e Readiness
+## Repository Engineering Contract
 
-Confronte implementação com contrato/revisão aprovados e habilitação do escopo,
-além da especificação. Registre violações com regra e evidência; código legado
-ou precedente contraditório não justificam desvio. Não aprove contrato inferido.
+Confronte a implementação com a especificação e com a revisão aprovada do
+contrato. Registre violações com regra e evidência. Precedente contraditório
+não justifica desvio. A aprovação do contrato cabe ao responsável humano.
 
 ## Logging e diagnosticabilidade no escopo experimental
 

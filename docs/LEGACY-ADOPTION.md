@@ -13,7 +13,7 @@ Essa ordem autoriza a etapa. O agente inicia o fluxo em uma branch derivada da
 `main`, com árvore de trabalho limpa, e termina com commit, push e árvore limpa.
 
 O projeto instala um `AGENTS.md` que aponta para os perfis oficiais do EKOM
-5.0. Depois da fundação, cada tarefa funcional identifica papel e
+6.0. Depois da fundação, cada tarefa funcional identifica papel e
 especificação. O agente lê regras comuns, exatamente um perfil e somente as
 fontes pertinentes ao recorte.
 
@@ -30,7 +30,6 @@ docs/
 ├── reports/
 ├── rfc/
 │   ├── REPOSITORY-ENGINEERING-CONTRACT.md
-│   ├── REPOSITORY-READINESS.md
 │   ├── KNOWLEDGE-MAP.md
 │   └── EKOM-CHANGELOG.md
 └── specs/
@@ -87,36 +86,25 @@ A fundação termina quando:
 Auditoria independente, matriz ampla e documentação integral do sistema não são
 condições universais de conclusão.
 
-## Qualificação do repositório — EKOM 5.0
+## Repository Engineering Contract
 
-Antes de implementar, confirme contrato de engenharia aprovado por
-Arquiteto/responsável técnico humano e Repository Readiness válida cobrindo
-todo o recorte e suas dependências materiais. `Not Ready` bloqueia;
-`Conditionally Ready` permite apenas escopos explicitamente `Ready` e habilitados
-por decisão humana. Ausência, insuficiência, aprovação pendente ou avaliação
-superada impede mutação de implementação, inclusive na via curta do Consultor.
-Levantamento, proposta e documentação autorizados podem preparar a qualificação.
-
-O `Ready` da análise de uma especificação não substitui essa condição de adoção.
-Não repita aprovação vigente a cada tarefa. A IA pode sugerir contrato a partir
-do código, mas somente o humano pode aprová-lo como norma.
+Antes de implementar, confirme a revisão do contrato aprovada pelo Arquiteto
+ou responsável técnico humano e as regras aplicáveis à tarefa, inclusive na via
+curta do Consultor. A IA pode propor o contrato; a aprovação é humana.
 
 Aplique especificação da tarefa → contrato aprovado → precedentes oficiais →
-código existente → preferência do implementador. Especificação não revoga regra
-arquitetural silenciosamente: exceção exige decisão humana com regra, motivo,
-alcance e validade. Precedente contraditório não se torna norma.
+código existente → preferência do implementador. Exceção a regra arquitetural
+exige decisão humana com regra, motivo, alcance e validade. Precedente
+contraditório não se torna norma.
 
+Norma: [Repository Engineering Contract](REPOSITORY-ENGINEERING-CONTRACT.md).
 
-## Qualificação na fundação
+## Contrato na fundação
 
 Produza `docs/rfc/REPOSITORY-ENGINEERING-CONTRACT.md` como Draft/Proposed,
 separe observações de inferências e deixe aprovação pendente até decisão humana.
-Use o template `REPOSITORY-READINESS-REPORT-TEMPLATE.md` para registrar cobertura,
-evidências, lacunas e desvios em `docs/reports/repository-readiness/`.
-Mantenha `docs/rfc/REPOSITORY-READINESS.md` com estado inicial Not Ready e referências
-à revisão, avaliação e decisão humana; cadastre ambos no mapa de conhecimento.
-Uma norma local existente pode ser referenciada pelo contrato, com versão e alcance.
+Cadastre o contrato no mapa de conhecimento. Uma norma local existente pode
+ser referenciada pelo contrato, com versão e alcance.
 
-A fundação documental pode ser entregue com aprovação pendente e implementação
-bloqueada. Só anuncie adoção habilitada após qualificação válida no alcance;
-não transforme a ordem de instalar EKOM em aprovação do contrato inferido.
+A fundação documental pode ser entregue com aprovação pendente. A ordem de
+instalação da EKOM não constitui aprovação do contrato inferido.

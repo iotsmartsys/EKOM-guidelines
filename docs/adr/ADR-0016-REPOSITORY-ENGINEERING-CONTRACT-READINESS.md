@@ -10,6 +10,9 @@
 
 **ADRs relacionadas:** ADR-0009, ADR-0014 e ADR-0015
 
+> A [ADR-0018](ADR-0018-RETIRE-REPOSITORY-READINESS.md) encerra a parte
+> desta decisão relativa a Repository Readiness na EKOM 6.0.
+
 ## Contexto
 
 Buscar precedentes não determina qual arquitetura o responsável técnico deseja.

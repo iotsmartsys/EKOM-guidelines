@@ -132,12 +132,10 @@ Atualize especificação, transação, mapa e lacunas somente na medida em que o
 resultado material os alterar. Registre fatos e evidências sustentados pela
 atuação e entregue conforme o contrato Git das regras comuns.
 
-## Repository Engineering Contract e Readiness
+## Repository Engineering Contract
 
-Antes de investigar solução ou registrar In Progress, verifique a qualificação
-do repositório nas regras comuns. Falha de Repository Readiness exige recusa sem
-mutação, informando contrato/revisão, escopo, requisito ausente e condição de
-retomada. Durante execução, siga regras imperativas antes dos exemplos.
+Confirme a revisão aprovada e as regras de construção aplicáveis conforme as
+regras comuns. Durante a execução, siga regras imperativas antes dos exemplos.
 
 ## Logging e diagnosticabilidade no escopo experimental
 

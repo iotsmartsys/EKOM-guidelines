@@ -1,8 +1,8 @@
 # Método EKOM
 
-**Versão do documento:** 5.0
+**Versão do documento:** 6.0
 
-**Modelo EKOM:** 5.0
+**Modelo EKOM:** 6.0
 
 **Estado:** aprovado e vigente
 
@@ -263,7 +263,7 @@ granulares podem mantê-los, desde que não transfiram a autoridade de conclusã
 
 ### 4.1 Entrada da implementação
 
-Em repositório habilitado por Repository Readiness, a passagem exige análise `Ready` aplicável à versão normativa corrente e ordem
+A passagem exige análise `Ready` aplicável à versão normativa corrente e ordem
 explícita do Arquiteto para implementar essa versão. A ordem é a aprovação e a
 autorização; não existe promoção intermediária nem campo documental obrigatório
 de autorização.
@@ -683,43 +683,35 @@ não é gate universal nem substitui avaliação da solução e decisão do Arqu
 
 ## 12. Limites atuais
 
-O EKOM 5.0 não define infraestrutura distribuída de agentes e não promete
+O EKOM 6.0 não define infraestrutura distribuída de agentes e não promete
 autonomia completa de julgamento. O modelo atual não substitui Arquiteto,
 testes, revisão, observabilidade ou CI/CD. Autonomia completa permanece
 horizonte evolutivo condicionado a evidências futuras.
 
-## Qualificação do repositório — EKOM 5.0
+## Repository Engineering Contract
 
-Antes de implementar, confirme contrato de engenharia aprovado por
-Arquiteto/responsável técnico humano e Repository Readiness válida cobrindo
-todo o recorte e suas dependências materiais. `Not Ready` bloqueia;
-`Conditionally Ready` permite apenas escopos explicitamente `Ready` e habilitados
-por decisão humana. Ausência, insuficiência, aprovação pendente ou avaliação
-superada impede mutação de implementação, inclusive na via curta do Consultor.
-Levantamento, proposta e documentação autorizados podem preparar a qualificação.
-
-O `Ready` da análise de uma especificação não substitui essa condição de adoção.
-Não repita aprovação vigente a cada tarefa. A IA pode sugerir contrato a partir
-do código, mas somente o humano pode aprová-lo como norma.
+Antes de implementar, confirme a revisão do contrato aprovada pelo Arquiteto
+ou responsável técnico humano e as regras aplicáveis à tarefa, inclusive na via
+curta do Consultor. A IA pode propor o contrato; a aprovação é humana.
 
 Aplique especificação da tarefa → contrato aprovado → precedentes oficiais →
-código existente → preferência do implementador. Especificação não revoga regra
-arquitetural silenciosamente: exceção exige decisão humana com regra, motivo,
-alcance e validade. Precedente contraditório não se torna norma.
+código existente → preferência do implementador. Exceção a regra arquitetural
+exige decisão humana com regra, motivo, alcance e validade. Precedente
+contraditório não se torna norma.
 
-Norma detalhada: [Repository Readiness](REPOSITORY-READINESS.md).
+Norma: [Repository Engineering Contract](REPOSITORY-ENGINEERING-CONTRACT.md).
 
 ## Logging e Diagnosticabilidade — EKOM 5.1 Experimental
 
-**Estado:** experimental, r3. A EKOM 5.0 permanece vigente.
+**Estado:** experimental, r3. A EKOM 6.0 é a versão oficial.
 
 **EXP-LOG-001 — Aplicação.** O Arquiteto pode habilitar esta revisão para
 software novo e manutenção de software em escopo delimitado, com decisão
 rastreável, referência versionada ao
 [Logging Engineering Standard](LOGGING-ENGINEERING-STANDARD.md) no contrato
-de engenharia aprovado e Repository Readiness válida para a revisão e seu
-alcance. Use os registros existentes de contrato e qualificação. O padrão de
-logging da aplicação decorre do contrato e dos precedentes existentes.
+de engenharia aprovado que registre a revisão experimental e seu alcance.
+O padrão de logging da aplicação decorre do contrato e dos precedentes
+existentes.
 Para verificar a aplicabilidade, confronte essas fontes com a ordem, o
 comportamento no recorte e a baseline diagnóstica afetada. Exceções a
 obrigações aplicáveis exigem decisão expressa do Arquiteto. A promoção geral

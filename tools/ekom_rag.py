@@ -46,6 +46,11 @@ def embedding(base_url: str, model: str, texts: list[str]) -> list[list[float]]:
 
 
 def source_kind(path: str) -> str:
+    if path in {
+        "docs/REPOSITORY-READINESS.md",
+        "docs/adr/ADR-0016-REPOSITORY-ENGINEERING-CONTRACT-READINESS.md",
+    }:
+        return "evidência histórica"
     if path.startswith("docs/adr/"):
         return "decisão registrada"
     if path.startswith(("docs/reports/", "docs/experiments/", "docs/case-studies/")):

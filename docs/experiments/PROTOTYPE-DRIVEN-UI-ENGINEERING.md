@@ -38,7 +38,7 @@ normativas da especificação.
 
 A sequência pode ser adotada voluntariamente com as ferramentas e tecnologias
 do projeto. Aplicam-se os fluxos, papéis, responsabilidades, critérios de
-revisão e Repository Readiness vigentes. Qualquer incorporação normativa
+revisão e as regras do contrato de engenharia aprovado. Qualquer incorporação normativa
 depende de avaliação posterior e decisão expressa do Arquiteto.
 
 ## Experimento 01 — Dashboard iOS

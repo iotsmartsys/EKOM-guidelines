@@ -4,7 +4,7 @@
 
 **Revisão:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r3
 
-**Estado:** experimental. A EKOM 5.0 é a versão oficial vigente.
+**Estado:** experimental. A EKOM 6.0 é a versão oficial vigente.
 
 ## Diagnostic Coverage Matrix
 

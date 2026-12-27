@@ -2,7 +2,10 @@
 
 **Modelo EKOM:** 5.0
 
-**Estado:** aprovado e vigente
+**Estado histórico na EKOM 5.0:** aprovado e vigente
+
+> Registro histórico. A [ADR-0018](adr/ADR-0018-RETIRE-REPOSITORY-READINESS.md)
+> encerra a aplicação deste mecanismo a partir da EKOM 6.0.
 
 ## 1. Pré-requisito de adoção
 

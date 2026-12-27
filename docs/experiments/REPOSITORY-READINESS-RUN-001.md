@@ -3,6 +3,9 @@
 **Modelo:** EKOM 5.0
 **Estado:** Planejado — não executado
 
+> Roteiro histórico da EKOM 5.0. O experimento foi encerrado sem execução
+> com a extinção do mecanismo pela [ADR-0018](../adr/ADR-0018-RETIRE-REPOSITORY-READINESS.md).
+
 ## Objetivo e hipótese
 
 Verificar se contrato explícito reduz inferência arquitetural e se os agentes
