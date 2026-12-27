@@ -209,6 +209,12 @@ A EKOM 5.0 segue oficial.
 [exemplos por componente e cenário](docs/examples/logging-narrativo-componentes/README.md) e
 [validação da r3](docs/reports/ekom-5.1-logging-diagnosticability/validation/run-003.md).
 
+**Engenharia de Interfaces Orientada por Protótipos.** O experimento avalia
+o uso de protótipos interativos aprovados pelo Arquiteto como referência da
+especificação, com implementação isolada e homologação antes da integração
+funcional. Os casos iniciais do iOS estão em validação experimental, sem
+caráter normativo. [Registro do experimento](docs/experiments/PROTOTYPE-DRIVEN-UI-ENGINEERING.md).
+
 As hipóteses da EKOM são continuamente confrontadas com experimentos reais.
 Teorias, papéis e mecanismos podem ser confirmados, ajustados ou refutados
 conforme evidências materiais produzidas pelos workflows. A EKOM não trata suas
