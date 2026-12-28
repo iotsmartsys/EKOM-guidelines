@@ -1,6 +1,11 @@
 # Instrução — Adoção inicial do EKOM em repositório legado
 
-Adote o EKOM 6.0 no repositório `<CAMINHO_DO_REPOSITORIO>`.
+Adote o EKOM 6.1 no repositório `<CAMINHO_DO_REPOSITORIO>`.
+
+Ao migrar uma adoção existente, alinhe a referência do EKOM e os artefatos
+locais efetivamente usados. Preserve as especificações e evidências históricas
+na versão em que foram produzidas. A investigação de precedentes de interface
+é dirigida ao recorte gráfico de cada tarefa, conforme o Método, §3.1.1.
 
 O Arquiteto autoriza nesta tarefa somente levantamento e fundação documental.
 Não altere código, testes, dependências, build, automações ou configuração.

@@ -1,10 +1,10 @@
 # Método EKOM
 
-**Versão do documento:** 6.0
+**Versão do documento:** 6.1
 
-**Modelo EKOM:** 6.0
+**Modelo EKOM:** 6.1
 
-**Estado:** aprovado e vigente
+**Estado:** aprovado por ordem do Arquiteto
 
 ## 1. Objetivo operacional
 
@@ -79,6 +79,63 @@ ou abstração transversal por preferência do agente.
 Uma evolução arquitetural identifica o padrão atual, a mudança, o alcance e a
 decisão do Arquiteto. Ausência ou conflito de precedentes é incerteza a
 registrar, não autorização implícita nem bloqueio automático.
+
+### 3.1.1 Precedentes de interface
+
+Em atividades com impacto em interfaces gráficas, a Engenharia deve investigar
+as autoridades e os precedentes aplicáveis. Deve preservar a continuidade
+visual, estrutural, semântica e comportamental do produto conforme o recorte
+autorizado e privilegiar a reutilização de implementações compatíveis. Um
+precedente de interface é uma implementação existente que evidencia um padrão
+aplicável à funcionalidade em pelo menos uma dessas dimensões.
+
+- **Autoridades normativas formalmente estabelecidas** determinam os requisitos
+  e as restrições em seu alcance. Incluem a especificação, o contrato de
+  engenharia aprovado e um Design System quando formalmente adotado com essa
+  autoridade.
+- **Referências executáveis expressamente aprovadas** demonstram as
+  características cuja preservação foi determinada. Sua autoridade se limita
+  ao alcance aprovado. A aprovação visual de um protótipo não governa por
+  si só regras funcionais, de domínio ou de segurança.
+- **Implementações compartilhadas existentes** oferecem componentes e
+  composições para reutilização quando compatíveis com o contexto funcional e
+  as regras vigentes.
+- **Precedentes observados no produto** evidenciam padrões aplicáveis. A
+  observação por si só não lhes confere autoridade normativa. Defeitos,
+  inconsistências e soluções circunstanciais não são herdados automaticamente.
+
+Selecione precedentes pelo contexto funcional e pelo alcance da especificação,
+observando a [precedência do contrato de engenharia](REPOSITORY-ENGINEERING-CONTRACT.md#3-autoridade-e-precedência).
+Um precedente inequívoco e compatível deve ser respeitado mesmo quando a
+Autoria não o indicar expressamente. Se houver padrões conflitantes, primeiro
+confronte as autoridades e o contexto. Use o mecanismo vigente de divergência
+e deliberação quando restar uma decisão material sem resposta.
+
+Na implementação, inspecione os precedentes antes de codificar. A ordem de
+preferência é reutilizar diretamente estruturas existentes, estendê-las de
+forma compatível, converter diretamente uma referência executável aprovada e,
+por fim, construir uma nova estrutura com fundamento nos requisitos e nas
+regras aplicáveis. A ordem orienta a escolha técnica conforme a aderência ao
+recorte e não exige refatoração fora dele. Preserve a estrutura e o comportamento
+que a referência executável demonstra no alcance aprovado. Privilegie a
+transformação direta quando tecnicamente adequada, inclusive entre tecnologias
+distintas.
+
+A formalização acompanha o impacto. Um campo novo pode seguir implicitamente
+a composição do formulário que o recebe. Um cadastro com precedente inequívoco
+pode precisar de um único requisito. Um módulo pode referenciar composições
+existentes, e um redesign deliberado pode prever referências executáveis e
+homologações específicas. A regra vale também em projetos novos, em legados e
+em produtos com padrões informais. Quando a investigação não identificar
+precedente aplicável, uma solução nova pode ser implementável sob os requisitos
+e as autoridades vigentes. Design System, protótipo, seção ou matriz própria e
+homologação intermediária não são exigências gerais.
+
+A [Autoria](../roles/AUTOR-DA-ESPECIFICACAO.md#precedentes-de-interface), a
+[Análise de Implementabilidade](../roles/ENGENHEIRO-ANALISTA.md#precedentes-de-interface),
+a [Implementação](../roles/ENGENHEIRO-IMPLEMENTADOR.md#precedentes-de-interface)
+e a [Revisão](../roles/ENGENHEIRO-REVISOR.md#precedentes-de-interface) aplicam
+esta diretriz nas responsabilidades e nos registros já previstos.
 
 ### 3.2 Unidade de trabalho
 
@@ -683,7 +740,7 @@ não é gate universal nem substitui avaliação da solução e decisão do Arqu
 
 ## 12. Limites atuais
 
-O EKOM 6.0 não define infraestrutura distribuída de agentes e não promete
+O EKOM 6.1 não define infraestrutura distribuída de agentes e não promete
 autonomia completa de julgamento. O modelo atual não substitui Arquiteto,
 testes, revisão, observabilidade ou CI/CD. Autonomia completa permanece
 horizonte evolutivo condicionado a evidências futuras.
@@ -703,7 +760,8 @@ Norma: [Repository Engineering Contract](REPOSITORY-ENGINEERING-CONTRACT.md).
 
 ## Logging e Diagnosticabilidade — EKOM 5.1 Experimental
 
-**Estado:** experimental, r3. A EKOM 6.0 é a versão oficial.
+**Estado:** experimental, r3. A versão do método está identificada no início
+deste documento.
 
 **EXP-LOG-001 — Aplicação.** O Arquiteto pode habilitar esta revisão para
 software novo e manutenção de software em escopo delimitado, com decisão

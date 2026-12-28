@@ -1,6 +1,6 @@
 # Comando — Consultor de Arquitetura
 
-**Modelo EKOM:** 6.0
+**Modelo EKOM:** 6.1
 
 **Estado:** vigente
 
@@ -29,6 +29,10 @@ CONFIGURAÇÃO OU OUTRAS OPERAÇÕES DELIMITADAS>`
 
 Entregue toda mudança material por commit e push da branch corrente e termine
 com árvore limpa, sem solicitar confirmação final adicional para esses atos.
+
+Quando implementar alteração pequena em interface gráfica, siga a investigação
+e a preferência de reutilização da seção 3.1.1 de `docs/EKOM-METHOD.md` na
+raiz EKOM referenciada.
 
 ## Repository Engineering Contract
 

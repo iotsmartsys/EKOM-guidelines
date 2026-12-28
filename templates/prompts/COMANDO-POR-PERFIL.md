@@ -1,6 +1,6 @@
 # Comando mínimo — perfil EKOM referenciado
 
-**Modelo EKOM:** 6.0
+**Modelo EKOM:** 6.1
 
 **Estado:** vigente
 
@@ -15,6 +15,9 @@ intenção ou mudança é:
 Siga o roteamento definido no `AGENTS.md` do projeto. Leia somente as regras
 comuns, o perfil correspondente ao papel, a especificação indicada e as fontes
 técnicas pertinentes.
+
+Quando a tarefa afetar interfaces gráficas, siga também «Precedentes de
+interface», seção 3.1.1 de `docs/EKOM-METHOD.md` na raiz EKOM referenciada.
 
 Na autoria, localize e confronte as autoridades normativas dos elementos
 afetados antes de recomendar prontidão; registre relações na especificação e,

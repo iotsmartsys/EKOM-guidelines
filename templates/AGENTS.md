@@ -1,6 +1,6 @@
 # Instruções permanentes e roteamento EKOM
 
-**Modelo EKOM:** 6.0
+**Modelo EKOM:** 6.1
 
 **Modalidade:** capacidades referenciadas e governança proporcional
 
@@ -35,6 +35,9 @@ Antes de qualquer atuação EKOM:
 2. leia o perfil correspondente à capacidade recebida;
 3. leia a especificação indicada, quando aplicável;
 4. leia somente as fontes técnicas pertinentes.
+
+Se o recorte afetar interfaces gráficas, consulte também a seção 3.1.1,
+«Precedentes de interface», de `docs/EKOM-METHOD.md` na raiz referenciada.
 
 | Capacidade recebida | Perfil |
 |---|---|

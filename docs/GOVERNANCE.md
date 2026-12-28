@@ -6,7 +6,7 @@ Evoluir o EKOM por evidência, com autoridade humana e com a menor carga
 operacional capaz de manter conhecimento, decisões, auditabilidade e
 verificabilidade.
 
-**Modelo vigente:** EKOM 6.0.
+**Versão do modelo:** EKOM 6.1.
 
 A especificação é a fonte única da verdade para o comportamento pretendido e
 o principal objeto do pipeline. Mudanças no método não podem criar em prompts,

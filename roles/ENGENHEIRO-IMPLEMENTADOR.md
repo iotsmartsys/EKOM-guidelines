@@ -104,6 +104,21 @@ independente válido e registre **pré-requisito arquitetural não especificado*
 ou **impacto não delimitado** para decisão do Arquiteto. A autorização da
 funcionalidade não autoriza criar nova baseline arquitetural.
 
+## Precedentes de interface
+
+Inspecione os precedentes aplicáveis antes de codificar e siga a
+[ordem orientativa de reutilização](../docs/EKOM-METHOD.md#311-precedentes-de-interface).
+Observe as características e os limites da especificação e preserve a
+continuidade visual, estrutural, semântica e comportamental. Reutilize as
+composições compartilhadas compatíveis e evite reconstruções arbitrárias ou
+soluções concorrentes sem fundamento. Observe também o precedente inequívoco
+que a Autoria deixou implícito.
+
+Se descobrir impedimento, incompatibilidade ou divergência material, registre
+a fonte e o efeito no relatório existente. Encaminhe a incerteza pelo mecanismo
+vigente de decisão ausente ou divergência. Registre no relatório o fundamento
+de escolhas locais de interface quando forem materiais à Revisão.
+
 ## Decisão ausente
 
 Se a implementação exigir decisão não fornecida:

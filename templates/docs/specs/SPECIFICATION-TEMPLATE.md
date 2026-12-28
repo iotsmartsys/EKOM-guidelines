@@ -70,6 +70,12 @@ funcionalidade bloqueada e registre somente `Depends On`; a preparação registr
 - **`<PREFIXO>-001`:** `<REQUISITO VERIFICÁVEL>`.
 - **`<PREFIXO>-002`:** `<REQUISITO VERIFICÁVEL>`.
 
+Para interfaces gráficas, use os requisitos, fluxos ou critérios já existentes
+para indicar, quando material, a fonte aplicável, as características a
+preservar, o uso esperado da referência e a liberdade da Implementação.
+Preservação inequívoca em alteração pontual pode ficar implícita. Consulte
+«Precedentes de interface» no Método EKOM para orientar essa decisão.
+
 ## 5. Fluxos, estados e contratos
 
 `<FLUXOS, TRANSIÇÕES, APIS, FORMATOS, PERSISTÊNCIA E INVARIANTES RELEVANTES>`

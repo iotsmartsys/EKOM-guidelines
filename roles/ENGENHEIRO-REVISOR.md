@@ -44,6 +44,22 @@ segunda perspectiva ou evidência mais forte:
 - Não exija teste não contratado pela especificação nem transforme preferência
   por cobertura em defeito. Teste criado fora do recorte é expansão indevida.
 
+## Precedentes de interface
+
+Em mudanças de interface gráfica, confronte a implementação com as autoridades,
+os precedentes aplicáveis, as características a preservar e os limites de
+liberdade definidos. Verifique a reutilização efetiva de estruturas
+compartilhadas, a ausência de soluções concorrentes injustificadas e a
+continuidade visual, estrutural, semântica e comportamental.
+
+Julgue a suficiência das evidências para essas características. Quando a
+aderência depender materialmente da aparência ou da interação, confronte o
+resultado renderizado e os comportamentos observáveis pelos meios autorizados.
+A inspeção de código ou de propriedades de estilo por si só pode ser
+insuficiente. Registre limitações no relatório de Revisão e preserve a
+competência humana sobre homologações perceptivas quando previstas pela
+autoridade aplicável.
+
 ## Limites de autoridade
 
 O Revisor não substitui o Arquiteto, não declara `Done`, não integra, não

@@ -25,6 +25,10 @@
 
 `<FONTES E LIMITAÇÕES>`
 
+Quando a aderência da interface depender materialmente da aparência ou da
+interação, indique o resultado renderizado e os comportamentos confrontados,
+bem como as limitações da evidência disponível.
+
 ## Recomendações ao Arquiteto
 
 `<DECISÕES OU AÇÕES SUGERIDAS, SEM PROMOÇÃO DE ESTADO>`

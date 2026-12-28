@@ -99,6 +99,24 @@ abertas. Ela não pode receber recomendação de prontidão enquanto houver conf
 material ou autoridade aplicável ao mesmo comportamento omitida. Relação com
 fonte apenas adjacente não constitui pendência.
 
+## Precedentes de interface
+
+Em mudanças de interface gráfica, investigue as autoridades e os precedentes
+aplicáveis, identifique componentes e composições compartilhadas e selecione
+as referências pertinentes ao comportamento e ao contexto da funcionalidade.
+
+Quando a decisão for material, registre nos requisitos, fluxos, critérios de
+aceite ou relações já existentes o que deve ser preservado, o uso esperado da
+referência e os limites de liberdade da Implementação. Identifique a fonte,
+o elemento e, quando necessário para permitir confronto posterior, a revisão
+aprovada. A indicação de uma referência deve permitir distinguir resultados
+materialmente divergentes. Uma mudança pontual com continuidade inequívoca
+pode preservar a composição existente implicitamente.
+
+Identifique as decisões materiais ainda abertas e use a deliberação vigente.
+A escolha dos mecanismos internos de código cabe à Implementação dentro dos
+limites arquiteturais, contratuais e das decisões expressas aplicáveis.
+
 ## Limite de escopo funcional
 
 Antes de ampliar a especificação para resolver um achado técnico, verifique se
@@ -130,6 +148,10 @@ Quando incluída na ordem, registre evidências encontradas, componentes
 impactados, restrições conhecidas, incertezas, experimentos necessários e
 bloqueadores identificados. Inclua o confronto de autoridades normativas
 afetadas; não limite a análise à viabilidade do código.
+
+Quando acumular a Análise de Implementabilidade, aplique as
+[verificações de precedentes de interface](ENGENHEIRO-ANALISTA.md#precedentes-de-interface)
+da função de análise.
 
 Não certifique por leitura o que depende de build, protótipo, API, banco,
 infraestrutura ou hardware. Registre-o como experimento necessário e distinga

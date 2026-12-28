@@ -4,6 +4,10 @@
 
 **Natureza** — experimental, de caráter informativo e sem efeito normativo
 
+A [ADR-0019](../adr/ADR-0019-INTERFACE-PRECEDENTS.md) registra a adoção da
+diretriz geral de precedentes de interface na EKOM 6.1. A sequência e as
+hipóteses específicas deste experimento mantêm seu caráter informativo.
+
 ## Hipótese
 
 No aplicativo iOS do IoTSmartSys, a prototipação interativa serviu para

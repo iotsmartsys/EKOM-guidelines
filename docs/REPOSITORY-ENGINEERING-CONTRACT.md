@@ -1,6 +1,6 @@
 # Repository Engineering Contract
 
-**Modelo EKOM:** 6.0
+**Modelo EKOM:** 6.1
 
 ## 1. Aplicação
 
@@ -65,6 +65,11 @@ complementam; não substituem nem contradizem o contrato. Código legado em
 conflito é desvio, não padrão a copiar. Preferência local só decide o que as
 fontes superiores deixarem livre. Ausência de precedente não bloqueia se a
 regra aprovada já for suficiente; lacuna normativa material bloqueia.
+
+Em interfaces gráficas, o [Método, §3.1.1](EKOM-METHOD.md#311-precedentes-de-interface)
+orienta a investigação e o uso dos precedentes dentro dessa ordem de
+autoridade. A regra se aplica também quando o projeto não possui Design System
+formalizado.
 
 ## 4. Proposta, aprovação e vigência
 

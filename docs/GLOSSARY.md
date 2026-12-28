@@ -67,5 +67,9 @@
   repositório, aprovadas por Arquiteto/responsável técnico humano.
 - **Precedente oficial:** exemplo indicado para aplicar regra aprovada; não
   substitui norma nem torna todo código existente um padrão autorizado.
+- **Precedente de interface:** implementação existente que evidencia um padrão
+  visual, estrutural, semântico ou comportamental aplicável à funcionalidade.
+  O [Método, §3.1.1](EKOM-METHOD.md#311-precedentes-de-interface) distingue
+  essa evidência de uma autoridade normativa ou referência executável aprovada.
 
 Norma: [Repository Engineering Contract](REPOSITORY-ENGINEERING-CONTRACT.md).

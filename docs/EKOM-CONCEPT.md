@@ -188,8 +188,9 @@ testes verdes como prova suficiente e autonomia completa como capacidade atual.
 
 ## Estado do método
 
-O EKOM 6.0 está aprovado e vigente para adoção. Autonomia completa permanece
-horizonte evolutivo, não capacidade comprovada. A decisão está registrada no
+O [Método](EKOM-METHOD.md) identifica a versão aprovada. A vigência para
+adoção acompanha sua integração na branch de referência. Autonomia completa
+permanece horizonte evolutivo. A decisão está registrada no
 [`ADR-0002`](adr/ADR-0002-EKOM-3-OPERATIONAL-AUTHORITY.md), com o roteamento
 documental operacionalizado pela
 [`ADR-0003`](adr/ADR-0003-DOCUMENT-ROUTING-AND-EVIDENCE-SEPARATION.md).

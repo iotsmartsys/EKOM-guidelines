@@ -1,8 +1,9 @@
 # EKOM Guidelines
 
-**Modelo EKOM vigente:** 6.0
+**Versão do modelo EKOM nesta árvore:** 6.1
 
-**Estado:** aprovado e vigente
+**Estado:** aprovado por ordem do Arquiteto. A vigência para adoção acompanha
+a integração da revisão na `main`.
 
 Para consultar as diretrizes localmente com Ollama, veja o [RAG EKOM](docs/RAG-OLLAMA.md).
 
@@ -57,12 +58,15 @@ A autoria progressiva orientada pelo conhecimento 4.6 está no perfil do
 A implementação pequena pelo Consultor na versão 4.7, explicitamente determinada pelo
 Arquiteto e sem especificação, está na
 [`ADR-0015`](docs/adr/ADR-0015-SMALL-CONSULTANT-IMPLEMENTATION.md).
+Os precedentes de interface na versão 6.1 estão na
+[`ADR-0019`](docs/adr/ADR-0019-INTERFACE-PRECEDENTS.md) e no
+[Método, §3.1.1](docs/EKOM-METHOD.md#311-precedentes-de-interface).
 
 O EKOM deve começar pequeno. Governança é útil quando acelera decisões, reduz
 retrabalho ou aumenta confiança; não quando apenas multiplica documentos,
 agentes ou passagens operacionais.
 
-## Princípios da versão 6.0
+## Princípios da versão 6.1
 
 - A especificação é a fonte da verdade, nasce antes do código e possui ciclo de
   vida próprio.
@@ -73,6 +77,9 @@ agentes ou passagens operacionais.
   dos comportamentos necessariamente alterados e torna relações ou conflitos
   materiais explícitos; proximidade de arquivo ou componente não amplia
   autoridade.
+- Em interfaces gráficas, a Engenharia investiga autoridades e precedentes,
+  preserva a continuidade da experiência e privilegia a reutilização
+  compatível, com formalização proporcional ao impacto.
 - Prontidão usa suficiência, não exaustão: deve existir ao menos uma
   implementação tecnicamente plausível e conforme no recorte, sem exigir
   escolhas locais nem evidências próprias dos estágios posteriores.
@@ -202,7 +209,6 @@ se o conjunto é suficiente e qual risco residual aceita.
 **EKOM 5.1 Experimental, r3 — Logging e Diagnosticabilidade.** A revisão
 orienta a construção de uma narrativa da execução, a preservação de detalhes
 técnicos seguros e o registro de como a operação prosseguiu após uma falha.
-A EKOM 6.0 é a versão oficial.
 [Recorte de adoção](docs/EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental),
 [padrão](docs/LOGGING-ENGINEERING-STANDARD.md),
 [exemplo de ERP](docs/examples/logging-narrativo-erp/README.md),
@@ -212,8 +218,9 @@ A EKOM 6.0 é a versão oficial.
 **Engenharia de Interfaces Orientada por Protótipos.** O experimento avalia
 o uso de protótipos interativos aprovados pelo Arquiteto como referência da
 especificação, com implementação isolada e homologação antes da integração
-funcional. Os casos iniciais do iOS estão em validação experimental, sem
-caráter normativo. [Registro do experimento](docs/experiments/PROTOTYPE-DRIVEN-UI-ENGINEERING.md).
+funcional. Essa sequência e os casos iniciais do iOS seguem em validação
+experimental. A regra geral de precedentes tem seu próprio alcance no Método.
+[Registro do experimento](docs/experiments/PROTOTYPE-DRIVEN-UI-ENGINEERING.md).
 
 As hipóteses da EKOM são continuamente confrontadas com experimentos reais.
 Teorias, papéis e mecanismos podem ser confirmados, ajustados ou refutados
@@ -333,7 +340,7 @@ docs/
 ## Conteúdo
 
 - [`docs/EKOM-CONCEPT.md`](docs/EKOM-CONCEPT.md): definição, visão, problema e limites.
-- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.0.
+- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.1.
 - [`docs/VISION.md`](docs/VISION.md): estado futuro orientado por especificações.
 - [`docs/PRINCIPLES.md`](docs/PRINCIPLES.md): princípios normativos do EKOM.
 - [`docs/GLOSSARY.md`](docs/GLOSSARY.md): vocabulário canônico e termos legados.
@@ -395,7 +402,7 @@ ou julgamento humano. Orquestração é a coordenação normativa do trabalho pe
 especificação, não uma alegação de automação total. Qualidade e aceleração
 continuam hipóteses a demonstrar em casos reais.
 - [`docs/EKOM-CONCEPT.md`](docs/EKOM-CONCEPT.md): definição, objetivo e limites.
-- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.0.
+- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.1.
 - [`docs/VISION.md`](docs/VISION.md): visão e horizonte evolutivo.
 - [`docs/PRINCIPLES.md`](docs/PRINCIPLES.md): princípios normativos.
 - [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md): evolução e versionamento.
@@ -408,7 +415,7 @@ continuam hipóteses a demonstrar em casos reais.
 
 ## Limite atual e horizonte
 
-O EKOM 6.0 não promete substituição do Arquiteto nem autonomia completa de
+O EKOM 6.1 não promete substituição do Arquiteto nem autonomia completa de
 julgamento. A interpretação conservadora da pesquisa pública e dos experimentos
 registrados é que eles ainda não sustentam engenharia de software amplamente
 autônoma, de ponta a ponta, sem supervisão e autoridade humanas. A base pública

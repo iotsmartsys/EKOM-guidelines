@@ -40,11 +40,13 @@ não sustenta uma resposta.
 
 O índice também recupera as fontes de logging da EKOM 5.1 Experimental.
 Confira o estado e a revisão no conteúdo antes de aplicar a orientação ao
-contrato de um adotante. A EKOM 6.0 é a versão oficial vigente.
+contrato de um adotante. Para precedentes de interface na EKOM 6.1, a fonte
+normativa é o [Método, §3.1.1](EKOM-METHOD.md#311-precedentes-de-interface).
+O experimento de prototipação permanece pesquisável como evidência histórica.
 
-Reindexe a base local ao migrar para a EKOM 6.0. O documento e a decisão
-originais sobre Repository Readiness passam a ser recuperados como evidência
-histórica.
+Reindexe a base local ao migrar a versão adotada. Desde a EKOM 6.0, o
+documento e a decisão originais sobre Repository Readiness são recuperados
+como evidência histórica.
 
 ## Opções
 

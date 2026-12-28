@@ -1558,3 +1558,14 @@ a avaliação e a habilitação de Repository Readiness. A EKOM 6.0 mantém o
 contrato de engenharia, a análise da versão da especificação e as demais
 verificações próprias de cada atividade. DD-047 e ADR-0016 registram a adoção
 do mecanismo na EKOM 5.0 e são referências históricas quanto à qualificação.
+
+## DD-050 — Precedentes de interface na EKOM 6.1
+
+**Estado:** decisão aprovada pelo Arquiteto por ordem de engenharia.
+
+A [ADR-0019](adr/ADR-0019-INTERFACE-PRECEDENTS.md) registra a evolução minor
+que incorpora a investigação, seleção, uso e preservação de precedentes de
+interfaces gráficas ao fluxo existente. A regra está no
+[Método, §3.1.1](EKOM-METHOD.md#311-precedentes-de-interface).
+O [relatório de verificação](reports/ekom-6.1-interface-precedents/validation/conclusao.md)
+registra o confronto com os sete cenários da ordem.

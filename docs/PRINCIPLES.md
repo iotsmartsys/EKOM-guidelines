@@ -21,6 +21,14 @@ explícitas. Autoridade não se amplia por título, domínio, arquivo, classe,
 componente, dependência ou inventário; conflito material ou autoridade
 aplicável ao mesmo comportamento omitida retorna à decisão do Arquiteto.
 
+## Continuidade de interfaces gráficas
+
+Investigue as autoridades e os precedentes aplicáveis às interfaces afetadas.
+Preserve a continuidade visual, estrutural, semântica e comportamental do
+produto e privilegie a reutilização de implementações compatíveis. Formalize
+as decisões na medida de seu impacto. A aplicação segue o
+[Método, §3.1.1](EKOM-METHOD.md#311-precedentes-de-interface).
+
 ## Functional Scope Containment
 
 Uma especificação funcional não absorve silenciosamente uma evolução

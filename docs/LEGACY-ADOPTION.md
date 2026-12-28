@@ -12,14 +12,20 @@ O Arquiteto define o repositório, o recorte e se a tarefa é apenas documental.
 Essa ordem autoriza a etapa. O agente inicia o fluxo em uma branch derivada da
 `main`, com árvore de trabalho limpa, e termina com commit, push e árvore limpa.
 
-O projeto instala um `AGENTS.md` que aponta para os perfis oficiais do EKOM
-6.0. Depois da fundação, cada tarefa funcional identifica papel e
+O projeto instala um `AGENTS.md` que aponta para os perfis oficiais da versão
+EKOM adotada. Depois da fundação, cada tarefa funcional identifica papel e
 especificação. O agente lê regras comuns, exatamente um perfil e somente as
 fontes pertinentes ao recorte.
 
 A especificação aplicável torna-se a fonte única da verdade para o
 comportamento e o principal objeto que orquestra a tarefa. Código, testes,
 automações e relatórios permanecem fontes derivadas.
+
+Na EKOM 6.1, a investigação de precedentes de interface acompanha o recorte
+gráfico de cada tarefa. A adoção pode começar com os padrões existentes no
+produto e com as autoridades já localizáveis. A migração é deliberada e
+preserva o histórico sob a versão em que ele foi produzido.
+[Método, §3.1.1](EKOM-METHOD.md#311-precedentes-de-interface).
 
 ## 3. Fundação recomendada
 

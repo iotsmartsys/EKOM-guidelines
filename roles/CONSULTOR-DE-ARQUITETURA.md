@@ -78,6 +78,11 @@ atualiza o mapa de conhecimento com o elemento ou relação afetada e a fonte
 vigente, sem transformar o mapa em especificação. Aplicam-se ainda a validação
 proporcional, a entrega Git e as restrições operacionais das regras comuns.
 
+Se a alteração pequena afetar uma interface gráfica, aplique a investigação e
+a orientação de reutilização do
+[Método, §3.1.1](../docs/EKOM-METHOD.md#311-precedentes-de-interface) dentro do
+recorte da ordem.
+
 ## Entrega
 
 A autorização inicial para produzir mudança material inclui sua entrega Git

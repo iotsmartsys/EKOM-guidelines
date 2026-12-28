@@ -71,6 +71,9 @@ satisfeita, registre `In Progress` como primeiro efeito da atuação.
 - Preserve arquitetura, organização e separação de responsabilidades vigentes.
 - Coloque arquivos nos destinos e padrões declarados pelo contrato aprovado;
   use precedentes oficiais para exemplificar as regras.
+- Em interfaces gráficas, inspecione os precedentes antes de codificar e siga
+  a seção 3.1.1 de `docs/EKOM-METHOD.md` na raiz EKOM referenciada e o perfil
+  `roles/ENGENHEIRO-IMPLEMENTADOR.md` para reutilização e divergências.
 - Não crie camada, pasta estrutural, abstração transversal ou padrão
   arquitetural, salvo quando a especificação identificar explicitamente o
   padrão atual afetado, a mudança, o alcance e a justificativa ou decisão do

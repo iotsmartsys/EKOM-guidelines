@@ -1,6 +1,6 @@
 # Regras comuns dos perfis EKOM
 
-**Modelo EKOM aplicável:** 6.0
+**Modelo EKOM aplicável:** 6.1
 
 **Versão do perfil:** 4.0
 
@@ -136,6 +136,11 @@ contrato aprovado e use precedentes oficiais compatíveis como exemplos. Nova ca
 transversal requer decisão arquitetural explícita. Ausência ou conflito de
 precedente é incerteza a registrar; só retorna ao Arquiteto quando implica
 decisão normativa, conflito ou mudança transversal material.
+
+Quando o recorte afetar interfaces gráficas, aplique a diretriz de
+[precedentes de interface](../docs/EKOM-METHOD.md#311-precedentes-de-interface)
+e as instruções da capacidade recebida. Um precedente observado pode orientar
+a execução dentro das autoridades vigentes.
 
 ### 3.1 Contenção de escopo e pré-requisito arquitetural
 

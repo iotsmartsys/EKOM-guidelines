@@ -45,6 +45,23 @@ workflow; este ator separado não é.
   de alteração material; não abra investigação por mera proximidade técnica.
 - Não altere implementação nem declare aprovação final.
 
+## Precedentes de interface
+
+Quando houver impacto em interface gráfica, verifique se as autoridades e os
+precedentes pertinentes foram investigados, se as referências determinadas
+existem e são aplicáveis e se são compatíveis com os requisitos funcionais.
+Confirme que as características obrigatórias e a latitude técnica estão
+suficientemente determinadas. Identifique o que ainda depende de deliberação
+humana, em especial quando uma escolha mudaria materialmente a experiência.
+
+Quando faltar uma determinação que pertence à especificação e a omissão
+permitir resultados materialmente divergentes, classifique como defeito da
+especificação (`Not Ready — Specification Defect`). Aplique o teste de
+suficiência e as classificações vigentes conforme a natureza do problema. A
+ausência de Design System formal, seção específica, protótipo ou documentação
+de um padrão identificável e utilizável com segurança suficiente não bloqueia
+por si só.
+
 ## Classificação obrigatória
 
 O relatório termina com exatamente uma classificação principal:

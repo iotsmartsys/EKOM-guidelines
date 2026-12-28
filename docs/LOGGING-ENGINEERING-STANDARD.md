@@ -4,7 +4,7 @@
 
 **Revisão:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r3
 
-**Estado:** experimental. A EKOM 6.0 é a versão oficial vigente.
+**Estado:** experimental. A versão aprovada está identificada no [Método](EKOM-METHOD.md).
 
 Este padrão governa a relevância, a clareza, a completude, a utilidade
 diagnóstica e a segurança das informações que o software produz e entrega à
@@ -277,7 +277,7 @@ antes da emissão os dados derivados de entradas, recursos e exceções. Use
 referências seguras que preservem o diagnóstico aplicável. Proteja também
 dados pessoais cuja divulgação seja indevida, inclusive quando aparecerem
 em mensagens internas, parâmetros de comandos ou detalhes do mecanismo. As
-evidências seguem também a [regra 8.0 da EKOM 6.0](EKOM-METHOD.md#80-informações-sensíveis-não-são-versionadas).
+evidências seguem também a [regra 8.0 do Método EKOM](EKOM-METHOD.md#80-informações-sensíveis-não-são-versionadas).
 
 **Verificação.** Inspecione os caminhos dos dados relevantes e exercite
 entradas com marcadores sintéticos, inclusive caminhos de falha que possam

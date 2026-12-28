@@ -28,6 +28,9 @@
 
 `<ESCOLHAS INTERNAS SEM EFEITO NORMATIVO OU NENHUMA>`
 
+Quando material em interface gráfica, indique a estrutura reutilizada ou a
+referência aplicada e fundamente a escolha feita.
+
 ## Desvios, limitações e pendências
 
 `<ITENS OU NENHUM>`
