@@ -4,7 +4,13 @@
 
 **Papel:** `<RESPONSÁVEL PELA VALIDAÇÃO>`
 
-**Especificação:** `<CAMINHO E VERSÃO>`
+**Especificação:** `<ID ESTÁVEL EM MINÚSCULAS>`
+
+**Atividade:** validation
+
+**Repositório:** `<IDENTIFICADOR CANÔNICO>`
+
+**Autoria:** `<RESPONSÁVEL>`
 
 **Revisão confrontada:** `<COMMIT, BINÁRIO OU VERSÃO VALIDADA>`
 

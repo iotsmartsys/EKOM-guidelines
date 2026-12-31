@@ -4,7 +4,13 @@
 
 **Papel:** Engenheiro Implementador
 
-**Especificação:** `<CAMINHO E VERSÃO>`
+**Especificação:** `<ID ESTÁVEL EM MINÚSCULAS>`
+
+**Atividade:** implementation
+
+**Repositório:** `<IDENTIFICADOR CANÔNICO>`
+
+**Autoria:** `<RESPONSÁVEL>`
 
 **Revisão confrontada:** `<COMMIT OU ÁRVORE INICIAL>`
 

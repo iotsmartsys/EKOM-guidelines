@@ -1,8 +1,8 @@
 # Método EKOM
 
-**Versão do documento:** 6.1
+**Versão do documento:** 6.2
 
-**Modelo EKOM:** 6.1
+**Modelo EKOM:** 6.2
 
 **Estado:** aprovado por ordem do Arquiteto
 
@@ -249,8 +249,30 @@ Git           → autoria, diferenças e linhagem técnica
 
 Análise, implementação, challenge e validação produzem relatórios separados.
 Esses relatórios podem recomendar mudança normativa, mas somente o Arquiteto a
-incorpora à especificação ou aceita uma ADR. Relatórios concluídos são
-históricos; correção factual usa adendo ou novo relatório relacionado.
+incorpora à especificação ou aceita uma ADR.
+
+Use um relatório por especificação, atividade e repositório participante em
+`docs/reports/<id>/<atividade>/relatorio.md`. Use o identificador estável da
+especificação em minúsculas e a atividade `analysis`, `implementation`,
+`review` ou `validation`. Cada repositório mantém sua própria cópia local
+referente ao seu recorte. Versão, data, autor e execução não compõem o caminho.
+
+Na primeira atuação autorizada, crie o arquivo. Antes de atualizar, confronte
+o ID, a atividade e o identificador canônico do repositório no cabeçalho com a
+ordem, o caminho e o repositório de trabalho. Se houver colisão, identidade
+ambígua ou alterações concorrentes sem reconciliação, suspenda a escrita.
+Preserve no Git a versão integral anterior antes de substituí-la.
+
+Consolide o resultado vigente. Para cada achado material, conserve disposição,
+pendência, autoria e referência à revisão examinada. Atualize o item existente
+e referencie evidências sem copiar transcrições ou acumular diários por rodada.
+Cada papel escreve somente na atividade autorizada e referencia os resultados
+dos demais. Revisão independente exige autor independente da implementação.
+
+Em especificações em andamento, adote o caminho na próxima atuação de cada
+atividade. Referencie os relatórios históricos pertinentes e reconcilie suas
+pendências. Preserve os originais em seus caminhos, sem renomeação ou migração
+em massa.
 
 ADR é obrigatória quando a decisão cruza especificações ou componentes,
 estabelece fronteira ou direção de dependência, impõe restrição durável,
@@ -455,10 +477,7 @@ reconciliação anterior, controle resumido e até cinco restrições indispens�
 Não repete requisitos, propõe correções, antecipa implementação ou enumera
 validações posteriores.
 
-Cada atuação formal cria um arquivo imutável com nome
-`YYYY-MM-DDTHHMMSSZ-<revisão>-<id-da-execução>-implementability-analysis.md`.
-Reanálise e correção criam novo relatório relacionado; nunca substituem o
-anterior. A entrega confirma adição (`A`) no delta Git.
+Crie ou atualize o relatório evolutivo em `docs/reports/<id>/<atividade>/relatorio.md` após confirmar especificação, atividade e repositório.
 
 ### 5.3 Implementador
 
@@ -700,7 +719,7 @@ gatilho material pode governar melhor a reavaliação. A regra completa está na
 [`ADR-0013`](adr/ADR-0013-TECHNICAL-DEBT.md).
 
 O limite de prontidão por suficiência, a autoridade normativa limitada, o
-controle contra omissão e o formato curto e imutável do relatório estão
+controle contra omissão e o formato curto e evolutivo do relatório estão
 consolidados na
 [`ADR-0014`](adr/ADR-0014-IMPLEMENTABILITY-SUFFICIENCY-BOUNDARY.md).
 
@@ -740,7 +759,7 @@ não é gate universal nem substitui avaliação da solução e decisão do Arqu
 
 ## 12. Limites atuais
 
-O EKOM 6.1 não define infraestrutura distribuída de agentes e não promete
+O EKOM 6.2 não define infraestrutura distribuída de agentes e não promete
 autonomia completa de julgamento. O modelo atual não substitui Arquiteto,
 testes, revisão, observabilidade ou CI/CD. Autonomia completa permanece
 horizonte evolutivo condicionado a evidências futuras.

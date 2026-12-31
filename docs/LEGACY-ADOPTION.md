@@ -21,7 +21,7 @@ A especificação aplicável torna-se a fonte única da verdade para o
 comportamento e o principal objeto que orquestra a tarefa. Código, testes,
 automações e relatórios permanecem fontes derivadas.
 
-Na EKOM 6.1, a investigação de precedentes de interface acompanha o recorte
+Na EKOM 6.2, a investigação de precedentes de interface acompanha o recorte
 gráfico de cada tarefa. A adoção pode começar com os padrões existentes no
 produto e com as autoridades já localizáveis. A migração é deliberada e
 preserva o histórico sob a versão em que ele foi produzido.

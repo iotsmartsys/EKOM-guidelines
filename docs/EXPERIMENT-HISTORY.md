@@ -905,3 +905,7 @@ outro caso de coluna ausente na mesma escrita. O aceite técnico definitivo
 continua pendente. O registro reúne as evidências, os aprendizados e as
 condições para futuras aplicações da r3.
 [Registro do Piloto 001](reports/ekom-5.1-logging-diagnosticability/validation/pilot-001.md).
+
+## EKOM 6.2 experimental — relatórios evolutivos (2026-12-31)
+
+O Arquiteto aprovou experimentar a consolidação por especificação, atividade e repositório diante da fragmentação dos relatos por execução. A regra de persistência da ADR-0014 passa a usar o histórico Git conforme o método, § 3. Nas próximas reanálises, avaliar quantos documentos precisam ser consultados e se é possível recuperar pendências, autoria e revisões anteriores. A eficácia em consumidores aguarda observação.

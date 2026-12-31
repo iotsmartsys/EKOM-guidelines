@@ -1569,3 +1569,7 @@ interfaces gráficas ao fluxo existente. A regra está no
 [Método, §3.1.1](EKOM-METHOD.md#311-precedentes-de-interface).
 O [relatório de verificação](reports/ekom-6.1-interface-precedents/validation/conclusao.md)
 registra o confronto com os sete cenários da ordem.
+
+## EKOM 6.2 experimental — relatórios evolutivos (2026-12-31)
+
+O Arquiteto aprovou experimentar a consolidação por especificação, atividade e repositório diante da fragmentação dos relatos por execução. A regra de persistência da ADR-0014 passa a usar o histórico Git conforme o método, § 3. Nas próximas reanálises, avaliar quantos documentos precisam ser consultados e se é possível recuperar pendências, autoria e revisões anteriores. A eficácia em consumidores aguarda observação.

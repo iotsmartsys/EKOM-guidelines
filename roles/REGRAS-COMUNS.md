@@ -1,6 +1,6 @@
 # Regras comuns dos perfis EKOM
 
-**Modelo EKOM aplicável:** 6.1
+**Modelo EKOM aplicável:** 6.2
 
 **Versão do perfil:** 4.0
 
@@ -219,10 +219,7 @@ critério que exige comportamento cuja implementação foi explicitamente
 postergada ou excluída do recorte continua bloqueante até que contrato, recorte
 ou decisão normativa sejam coerentes.
 
-Análise formal produz um relatório novo no destino autorizado do projeto, com
-UTC até segundos, revisão e identificador único da execução no nome. Relatório
-existente é histórico e imutável; reanálise ou correção cria outro arquivo. A
-criação deve aparecer como `A` no delta Git, nunca como substituição `M`. Quando
+Crie ou atualize o relatório evolutivo em `docs/reports/<id>/<atividade>/relatorio.md` após confirmar especificação, atividade e repositório. Quando
 a ordem proibir escrita ou não autorizar o diretório de destino, o parecer
 permanece consultivo e não conclui formalmente o estágio de análise.
 

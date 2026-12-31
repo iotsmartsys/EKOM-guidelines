@@ -67,3 +67,5 @@ contraditório não se torna norma.
 
 Fonte local: `docs/rfc/REPOSITORY-ENGINEERING-CONTRACT.md`. Configure o caminho
 no roteador e consulte `docs/REPOSITORY-ENGINEERING-CONTRACT.md` na EKOM referenciada.
+
+Crie ou atualize o relatório evolutivo em `docs/reports/<id>/<atividade>/relatorio.md` após confirmar especificação, atividade e repositório. Preserve os relatórios históricos e siga a regra de adoção em `docs/reports/README.md`.

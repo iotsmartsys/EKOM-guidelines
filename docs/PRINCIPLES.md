@@ -93,8 +93,7 @@ são executadas sob a permissão operacional correspondente.
 
 Análise formal cobre requisitos, critérios e débitos relacionados, reconcilia
 bloqueadores anteriores e executa challenge limitado antes de `Ready`. O
-relatório é síntese curta e persistida; cada execução cria arquivo novo e
-imutável, sem apagar a linhagem anterior.
+relatório é síntese curta e persistida; cada atividade consolida o estado vigente e preserva a linhagem no Git.
 
 ## Build Is Part of Implementation
 

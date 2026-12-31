@@ -1,6 +1,8 @@
 # EKOM Guidelines
 
-**Versão do modelo EKOM nesta árvore:** 6.1
+**Versão do modelo EKOM nesta árvore:** 6.2 experimental
+
+A regra de [relatórios evolutivos](docs/EKOM-METHOD.md#35-roteamento-documental) aplica-se a partir da próxima atuação de cada atividade.
 
 **Estado:** aprovado por ordem do Arquiteto. A vigência para adoção acompanha
 a integração da revisão na `main`.
@@ -66,7 +68,7 @@ O EKOM deve começar pequeno. Governança é útil quando acelera decisões, red
 retrabalho ou aumenta confiança; não quando apenas multiplica documentos,
 agentes ou passagens operacionais.
 
-## Princípios da versão 6.1
+## Princípios da versão 6.2
 
 - A especificação é a fonte da verdade, nasce antes do código e possui ciclo de
   vida próprio.
@@ -84,8 +86,7 @@ agentes ou passagens operacionais.
   implementação tecnicamente plausível e conforme no recorte, sem exigir
   escolhas locais nem evidências próprias dos estágios posteriores.
 - Análise formal cobre requisitos, critérios e débitos, reconcilia bloqueadores
-  anteriores e executa challenge limitado; seu relatório é curto, novo,
-  imutável e persistido no destino autorizado.
+  anteriores e executa challenge limitado; seu relatório é curto, evolutivo e persistido no destino autorizado.
 - Implementabilidade é avaliada dentro da baseline e do recorte; capacidade
   arquitetural ausente, independente e transversal bloqueia a funcionalidade e
   é preparada separadamente.
@@ -340,7 +341,7 @@ docs/
 ## Conteúdo
 
 - [`docs/EKOM-CONCEPT.md`](docs/EKOM-CONCEPT.md): definição, visão, problema e limites.
-- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.1.
+- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.2.
 - [`docs/VISION.md`](docs/VISION.md): estado futuro orientado por especificações.
 - [`docs/PRINCIPLES.md`](docs/PRINCIPLES.md): princípios normativos do EKOM.
 - [`docs/GLOSSARY.md`](docs/GLOSSARY.md): vocabulário canônico e termos legados.
@@ -402,7 +403,7 @@ ou julgamento humano. Orquestração é a coordenação normativa do trabalho pe
 especificação, não uma alegação de automação total. Qualidade e aceleração
 continuam hipóteses a demonstrar em casos reais.
 - [`docs/EKOM-CONCEPT.md`](docs/EKOM-CONCEPT.md): definição, objetivo e limites.
-- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.1.
+- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.2.
 - [`docs/VISION.md`](docs/VISION.md): visão e horizonte evolutivo.
 - [`docs/PRINCIPLES.md`](docs/PRINCIPLES.md): princípios normativos.
 - [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md): evolução e versionamento.
@@ -415,7 +416,7 @@ continuam hipóteses a demonstrar em casos reais.
 
 ## Limite atual e horizonte
 
-O EKOM 6.1 não promete substituição do Arquiteto nem autonomia completa de
+O EKOM 6.2 não promete substituição do Arquiteto nem autonomia completa de
 julgamento. A interpretação conservadora da pesquisa pública e dos experimentos
 registrados é que eles ainda não sustentam engenharia de software amplamente
 autônoma, de ponta a ponta, sem supervisão e autoridade humanas. A base pública

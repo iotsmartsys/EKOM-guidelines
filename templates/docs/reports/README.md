@@ -3,35 +3,25 @@
 Relatórios preservam fatos, achados e evidências de uma atuação. Não criam nem
 alteram requisitos, decisões arquiteturais ou estados por autoridade própria.
 
-Organize-os por mudança e capacidade:
+Use um relatório por especificação, atividade e repositório participante em
+`docs/reports/<id>/<atividade>/relatorio.md`. Use o identificador estável da
+especificação em minúsculas e a atividade `analysis`, `implementation`,
+`review` ou `validation`. Cada repositório mantém sua própria cópia local
+referente ao seu recorte. Versão, data, autor e execução não compõem o caminho.
 
-```text
-docs/reports/<mudança>/
-├── analysis/
-├── implementation/
-├── review/
-└── validation/
-```
+Na primeira atuação autorizada, crie o arquivo. Antes de atualizar, confronte
+o ID, a atividade e o identificador canônico do repositório no cabeçalho com a
+ordem, o caminho e o repositório de trabalho. Se houver colisão, identidade
+ambígua ou alterações concorrentes sem reconciliação, suspenda a escrita.
+Preserve no Git a versão integral anterior antes de substituí-la.
 
-Depois de concluído, um relatório é histórico. Correção factual usa adendo ou
-novo relatório relacionado; o original não é reescrito para refletir decisão
-posterior. Metadados já preservados pelo Git não devem ser copiados sem motivo
-material.
+Consolide o resultado vigente. Para cada achado material, conserve disposição,
+pendência, autoria e referência à revisão examinada. Atualize o item existente
+e referencie evidências sem copiar transcrições ou acumular diários por rodada.
+Cada papel escreve somente na atividade autorizada e referencia os resultados
+dos demais. Revisão independente exige autor independente da implementação.
 
-Cada análise formal cria exclusivamente um arquivo novo em `analysis/`, com UTC
-e unicidade no nome:
-
-```text
-YYYY-MM-DDTHHMMSSZ-<revisão>-<id-da-execução>-implementability-analysis.md
-```
-
-Exemplo:
-
-```text
-2026-08-15T021530Z-91b3e67-run-31840956083-implementability-analysis.md
-```
-
-O run ID da automação ou outro identificador único nomeia a execução. Colisão
-interrompe a escrita. Reanálise e correção criam novo arquivo relacionado. O
-delta da atuação deve registrar `A`; `M` ou `D` em relatório existente exige
-ordem específica do Arquiteto.
+Em especificações em andamento, adote o caminho na próxima atuação de cada
+atividade. Referencie os relatórios históricos pertinentes e reconcilie suas
+pendências. Preserve os originais em seus caminhos, sem renomeação ou migração
+em massa.

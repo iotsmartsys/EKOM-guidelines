@@ -1,6 +1,6 @@
 # Comando mínimo — perfil EKOM referenciado
 
-**Modelo EKOM:** 6.1
+**Modelo EKOM:** 6.2
 
 **Estado:** vigente
 
@@ -47,11 +47,7 @@ palavras e contém somente classificação, bloqueadores objetivos, reconciliaç
 controle resumido e restrições indispensáveis. Não repita requisitos, não
 antecipe implementação, não sugira correções e não escreva próximos passos.
 
-Crie sempre um arquivo novo e imutável no formato
-`YYYY-MM-DDTHHMMSSZ-<revisão>-<id-da-execução>-implementability-analysis.md`.
-Reanálise ou correção não substitui relatório anterior. Antes de entregar,
-confirme que o Git registra o relatório como adicionado (`A`), nunca modificado
-(`M`).
+Crie ou atualize o relatório evolutivo em `docs/reports/<id>/<atividade>/relatorio.md` após confirmar especificação, atividade e repositório.
 
 Na implementação, confirme análise `Ready` da versão corrente. Esta ordem,
 quando nomeia inequivocamente a implementação e a versão, aprova e autoriza a

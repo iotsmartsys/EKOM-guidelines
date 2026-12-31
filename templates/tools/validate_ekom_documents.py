@@ -61,8 +61,24 @@ def validate_report(path: Path, text: str) -> list[str]:
         for field in REPORT_FIELDS
         if field not in text
     ]
-    if path.parent.name == "analysis" and "**Execução:**" in text:
-        if not ANALYSIS_FILENAME.fullmatch(path.name):
+    activities = {"analysis", "implementation", "review", "validation"}
+    evolving = path.name == "relatorio.md" or "**Atividade:**" in text
+    if evolving:
+        if (path.name != "relatorio.md" or path.parent.name not in activities
+                or path.parent.parent.parent.name != "reports"):
+            errors.append("caminho de relatório evolutivo inválido")
+        for field, expected in (("Atividade", path.parent.name),
+                                ("Especificação", path.parent.parent.name),
+                                ("Repositório", None), ("Autoria", None)):
+            values = re.findall(rf"^\*\*{field}:\*\*[ \t]*(.*)$", text, re.MULTILINE)
+            if len(values) != 1:
+                errors.append(f"identidade ausente ou ambígua: {field}")
+                continue
+            value = values[0].strip().strip("`")
+            if not value or "<" in value or (expected and value != expected):
+                errors.append(f"campo incompatível com o relatório: {field}")
+    if path.parent.name == "analysis" and (evolving or "**Execução:**" in text):
+        if not evolving and not ANALYSIS_FILENAME.fullmatch(path.name):
             errors.append("nome de análise fora do formato UTC-revisão-execução")
         for field in ("**Execução:**", "**Classificação:**"):
             if field not in text:

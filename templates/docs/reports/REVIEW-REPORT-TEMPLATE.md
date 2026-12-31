@@ -4,7 +4,13 @@
 
 **Papel:** Crítico | Engenheiro Revisor
 
-**Especificação:** `<CAMINHO E VERSÃO>`
+**Especificação:** `<ID ESTÁVEL EM MINÚSCULAS>`
+
+**Atividade:** review
+
+**Repositório:** `<IDENTIFICADOR CANÔNICO>`
+
+**Autoria:** `<RESPONSÁVEL>`
 
 **Revisão confrontada:** `<COMMIT OU ÁRVORE REVISADA>`
 

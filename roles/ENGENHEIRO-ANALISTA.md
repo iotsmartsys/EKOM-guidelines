@@ -211,19 +211,11 @@ O resultado informa o Arquiteto. `Ready` encerra o estágio de análise para a
 versão confrontada e a torna elegível a uma ordem explícita de implementação;
 não autoriza o Analista a iniciar implementação, concluir ou integrar.
 
-Cada execução formal cria um relatório novo. Use UTC e o formato
-`YYYY-MM-DDTHHMMSSZ-<revisão>-<id-da-execução>-implementability-analysis.md`.
-O identificador da execução é o run ID da automação ou outro identificador
-único da atuação. Colisão de nome interrompe a escrita.
-
-Relatório existente é imutável: não substitua, edite nem apague. Correção ou
-reanálise cria outro arquivo e referencia o anterior. No delta Git, o relatório
-da atuação deve aparecer como adicionado (`A`), nunca modificado (`M`). Exceção
-exige ordem específica do Arquiteto sobre o arquivo existente.
+Crie ou atualize o relatório evolutivo em `docs/reports/<id>/<atividade>/relatorio.md` após confirmar especificação, atividade e repositório.
 
 Análise formal só conclui o estágio quando a ordem autoriza escrita no diretório
-separado em `docs/reports/` e o novo relatório é persistido nesse destino. A
-ordem não precisa antecipar o nome derivado da execução. Parecer somente em chat
+separado em `docs/reports/` e o relatório é persistido nesse destino. A
+ordem não precisa antecipar o nome estável. Parecer somente em chat
 ou ordem estritamente sem escrita é consultivo e não estabelece `Ready` formal.
 
 ## Repository Engineering Contract

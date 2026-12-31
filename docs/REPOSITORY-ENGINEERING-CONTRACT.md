@@ -1,6 +1,6 @@
 # Repository Engineering Contract
 
-**Modelo EKOM:** 6.1
+**Modelo EKOM:** 6.2
 
 ## 1. Aplicação
 

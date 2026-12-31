@@ -4,7 +4,13 @@
 
 **Papel:** Engenheiro Analista | Autor apoiado por IA | Especialista
 
-**Especificação:** `<CAMINHO E VERSÃO>`
+**Especificação:** `<ID ESTÁVEL EM MINÚSCULAS>`
+
+**Atividade:** analysis
+
+**Repositório:** `<IDENTIFICADOR CANÔNICO>`
+
+**Autoria:** `<RESPONSÁVEL>`
 
 **Revisão confrontada:** `<COMMIT, VERSÃO OU ÁRVORE OBSERVADA>`
 

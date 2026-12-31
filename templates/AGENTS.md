@@ -1,6 +1,6 @@
 # Instruções permanentes e roteamento EKOM
 
-**Modelo EKOM:** 6.1
+**Modelo EKOM:** 6.2
 
 **Modalidade:** capacidades referenciadas e governança proporcional
 
@@ -164,3 +164,5 @@ no roteador e consulte `docs/REPOSITORY-ENGINEERING-CONTRACT.md` na EKOM referen
 Quando a revisão experimental estiver aprovada no contrato local e habilitada
 para o recorte, siga a seção «Logging e Diagnosticabilidade — EKOM 5.1
 Experimental» de `docs/EKOM-METHOD.md` na raiz do EKOM referenciada.
+
+Crie ou atualize o relatório evolutivo em `docs/reports/<id>/<atividade>/relatorio.md` após confirmar especificação, atividade e repositório. Preserve os relatórios históricos e siga a regra de adoção em `docs/reports/README.md`.
