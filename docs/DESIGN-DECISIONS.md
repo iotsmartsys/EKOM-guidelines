@@ -1558,3 +1558,9 @@ a avaliação e a habilitação de Repository Readiness. A EKOM 6.0 mantém o
 contrato de engenharia, a análise da versão da especificação e as demais
 verificações próprias de cada atividade. DD-047 e ADR-0016 registram a adoção
 do mecanismo na EKOM 5.0 e são referências históricas quanto à qualificação.
+
+## Promoção preparada de Logging e Diagnosticabilidade v1.0
+
+A ADR-0020 consolida DA-01 a DA-06 da ordem de promoção. O piloto sustenta
+a utilidade do núcleo técnico; custo e abrangência em outros alvos continuam
+a observar. A entrega aguarda revisão independente e aceite final.

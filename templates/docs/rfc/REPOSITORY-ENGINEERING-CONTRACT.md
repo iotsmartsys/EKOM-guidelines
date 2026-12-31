@@ -49,9 +49,10 @@ ordinária não autoriza reescrita nem operações externas de remediação.
 
 <TRATAMENTO, PROPAGACAO, OBSERVABILIDADE E DADOS PROIBIDOS>
 
-Se o Arquiteto decidir adotar EKOM 5.1 Experimental nesse escopo, referencie
-o `docs/LOGGING-ENGINEERING-STANDARD.md` da raiz EKOM, a revisão fixada,
-o alcance e a decisão humana. Use o contrato de engenharia e os
+Para identificar a revisão adotada, referencie
+o `docs/LOGGING-ENGINEERING-STANDARD.md` da raiz EKOM, a versão e o commit fixados. Regras específicas deste REC aprovado prevalecem
+conforme a seção de incidência e contrato do padrão. Na ausência de disposição
+específica, aplica-se a versão referenciada pela EKOM adotada. Use o contrato de engenharia e os
 precedentes existentes de logging. Referencie a localização do catálogo
 de erros conhecidos e as regras de proteção de informações existentes.
 Requisitos de auditoria seguem as fontes próprias do projeto.

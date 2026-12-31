@@ -38,6 +38,10 @@ achado sem disposição.
 
 ## Controle
 
+A classificação de comprovação de logging segue `docs/LOGGING-COMPLIANCE.md`
+na raiz EKOM. Registre nível e justificativa objetiva no relatório existente,
+respeitando seu formato curto. A responsabilidade na via curta é do Consultor.
+
 - **Requisitos confrontados:** `<N>/<TOTAL>`
 - **Critérios confrontados:** `<N>/<TOTAL>`
 - **Débitos confrontados:** `<N>/<TOTAL>`

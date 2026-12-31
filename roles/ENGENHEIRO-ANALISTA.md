@@ -213,3 +213,7 @@ ou ordem estritamente sem escrita é consultivo e não estabelece `Ready` formal
 
 Registre contrato, revisão, regras e alcance confrontados na análise. Lacuna de
 regra normativa aplicável impede afirmar solução conforme.
+
+A classificação de comprovação de logging segue `docs/LOGGING-COMPLIANCE.md`
+na raiz EKOM. Registre nível e justificativa objetiva no relatório existente,
+respeitando seu formato curto. A responsabilidade na via curta é do Consultor.

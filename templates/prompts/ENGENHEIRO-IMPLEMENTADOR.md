@@ -86,7 +86,7 @@ satisfeita, registre `In Progress` como primeiro efeito da atuação.
 
 - <COMPONENTE EXISTENTE A SER USADO COMO REFERÊNCIA>
 - <CONTRATOS E FONTES TÉCNICAS APLICÁVEIS>
-- Quando o padrão experimental de Logging e Diagnosticabilidade se aplicar,
+- Quando a diretriz de Logging e Diagnosticabilidade incidir,
   consulte os exemplos e adapte a abordagem ao recorte conforme o padrão
   normativo e as convenções do projeto. [Exemplo de ERP](../../docs/examples/logging-narrativo-erp/README.md)
   e [exemplos por componente e cenário](../../docs/examples/logging-narrativo-componentes/README.md).

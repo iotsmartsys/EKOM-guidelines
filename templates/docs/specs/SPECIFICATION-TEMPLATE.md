@@ -108,7 +108,7 @@ constitui aprovação de comportamento.
 - `<CONDIÇÃO OBJETIVA DE SUCESSO, INCLUSIVE CASOS EXECUTADOS QUANDO APLICÁVEL>`;
 - `<VALIDAÇÕES HUMANAS OU DE HARDWARE RESERVADAS À ETAPA POSTERIOR>`.
 
-Em escopo habilitado para logging experimental, relacione os critérios aos
+Conforme incidência e nível de comprovação de logging, relacione os critérios aos
 IDs aplicáveis do padrão e explicite cenários, informações esperadas e
 resultados observáveis. Registre aqui os testes que a mudança exigir criar
 ou alterar.

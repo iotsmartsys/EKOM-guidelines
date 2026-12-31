@@ -137,9 +137,9 @@ atuação e entregue conforme o contrato Git das regras comuns.
 Confirme a revisão aprovada e as regras de construção aplicáveis conforme as
 regras comuns. Durante a execução, siga regras imperativas antes dos exemplos.
 
-## Logging e diagnosticabilidade no escopo experimental
+## Logging e diagnosticabilidade
 
-Quando o padrão experimental for aplicável, a consulta aos exemplos de logging
+Quando a diretriz incidir, a consulta aos exemplos de logging
 narrativo é obrigatória. Adapte a abordagem ao contexto da implementação.
 Escolha os marcos, o contexto e a granularidade pelo que explica o
 comportamento. O padrão normativo determina as obrigações. Arquitetura,
@@ -153,9 +153,11 @@ entregue-as à interface de logging conforme o padrão da aplicação. Durante a
 implementação, registre os marcos e decisões que explicam a execução, preserve
 o contexto técnico seguro das exceções e descreva o tratamento efetivamente
 percorrido após falhas. Mantenha o catálogo para os erros conhecidos
-introduzidos ou identificados no recorte. Exceções normativas exigem decisão
-expressa do Arquiteto.
+introduzidos ou identificados no recorte. Aplique a precedência das regras específicas do REC definido no padrão.
 [Logging Engineering Standard](../docs/LOGGING-ENGINEERING-STANDARD.md).
 
 Registre a evidência na seção de conformidade do relatório de implementação.
 [Diagnostic Coverage Matrix](../docs/LOGGING-COMPLIANCE.md#diagnostic-coverage-matrix).
+
+A comprovação segue o nível registrado conforme `docs/LOGGING-COMPLIANCE.md`
+na raiz EKOM. DCM e LCG completos são exigidos no nível integral.

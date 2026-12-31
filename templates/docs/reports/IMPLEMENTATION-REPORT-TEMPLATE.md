@@ -40,5 +40,5 @@
 
 <CONTRATO/REVISAO, REGRAS CONFRONTADAS, EVIDENCIAS E DESVIOS>
 
-Em escopo habilitado para logging experimental, inclua ou referencie a
+Conforme incidência e nível de comprovação de logging, registre evidência proporcional e, no nível integral, inclua ou referencie a
 Diagnostic Coverage Matrix conforme `docs/LOGGING-COMPLIANCE.md` na raiz EKOM.

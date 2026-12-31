@@ -156,8 +156,6 @@ contraditório não se torna norma.
 Fonte local: `docs/rfc/REPOSITORY-ENGINEERING-CONTRACT.md`. Configure o caminho
 no roteador e consulte `docs/REPOSITORY-ENGINEERING-CONTRACT.md` na EKOM referenciada.
 
-## Logging e diagnosticabilidade no escopo experimental
+## Logging e diagnosticabilidade
 
-Quando a revisão experimental estiver aprovada no contrato local e habilitada
-para o recorte, siga a seção «Logging e Diagnosticabilidade — EKOM 5.1
-Experimental» de `docs/EKOM-METHOD.md` na raiz do EKOM referenciada.
+Siga a seção «Logging e Diagnosticabilidade» de `docs/EKOM-METHOD.md` na raiz do EKOM referenciada.

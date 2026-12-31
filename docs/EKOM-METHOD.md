@@ -701,33 +701,27 @@ contraditório não se torna norma.
 
 Norma: [Repository Engineering Contract](REPOSITORY-ENGINEERING-CONTRACT.md).
 
-## Logging e Diagnosticabilidade — EKOM 5.1 Experimental
+<a id="logging-e-diagnosticabilidade--ekom-51-experimental"></a>
 
-**Estado:** experimental, r3. A EKOM 6.0 é a versão oficial.
+## Logging e Diagnosticabilidade
 
-**EXP-LOG-001 — Aplicação.** O Arquiteto pode habilitar esta revisão para
-software novo e manutenção de software em escopo delimitado, com decisão
-rastreável, referência versionada ao
-[Logging Engineering Standard](LOGGING-ENGINEERING-STANDARD.md) no contrato
-de engenharia aprovado que registre a revisão experimental e seu alcance.
-O padrão de logging da aplicação decorre do contrato e dos precedentes
-existentes.
-Para verificar a aplicabilidade, confronte essas fontes com a ordem, o
-comportamento no recorte e a baseline diagnóstica afetada. Exceções a
-obrigações aplicáveis exigem decisão expressa do Arquiteto. A promoção geral
-para versão oficial é decisão distinta e expressa do Arquiteto.
+Esta entrega referencia a Logging and Diagnosability Standard v1.0, preparada
+para revisão independente e aceite final. A EKOM oficial permanece 6.0.
 
-| Estágio existente | Aplicação no recorte habilitado |
+A diretriz é transversal obrigatória segundo as decisões aprovadas na
+[ADR-0020](adr/ADR-0020-LOGGING-DIAGNOSABILITY-STANDARD.md). Sua aplicação geral
+independe de habilitação experimental. Incidência, precedência do REC e
+versionamento têm fonte no [padrão técnico](LOGGING-ENGINEERING-STANDARD.md).
+Os níveis e critérios têm fonte em [Conformidade](LOGGING-COMPLIANCE.md).
+
+| Papel | Responsabilidade |
 |---|---|
-| Autoria | O Autor referencia o padrão e o contrato de engenharia, relaciona cenários e critérios aplicáveis e explicita testes a criar ou alterar quando necessários. |
-| Análise de Implementabilidade | O Analista verifica suficiência e plausibilidade da implementação e da verificação previstas. Evidência de emissão fica para os estágios que a produzem e confrontam, salvo quando imprescindível à decisão de implementabilidade. |
-| Implementação | O Implementador identifica as condições presentes, constrói a narrativa das etapas, decisões, falhas e resultados, entrega as informações à interface de logging, mantém o catálogo de erros conhecidos no recorte e registra a Diagnostic Coverage Matrix no relatório existente. |
-| Revisão | O Revisor aplica o Logging Compliance Gate no relatório existente e encaminha não conformidades e limitações pelos retornos do quarto estágio. |
+| Autor | Identificar comportamento afetado, contrato, cenários e critérios pertinentes |
+| Analista | Determinar nível de comprovação com justificativa objetiva e avaliar implementabilidade |
+| Implementador | Produzir diagnóstico e evidência proporcional no relatório existente |
+| Revisor | Confrontar obrigação, risco, implementação e evidência, aplicando DCM/LCG completos no integral |
+| Consultor | Classificar e verificar proporcionalmente na via curta, registrando a própria participação |
 
-Na via curta, o Consultor aplica o Logging Compliance Gate na validação da
-ordem e registra evidência proporcional no registro existente. Os critérios de
-revisão independente, as permissões para criar e executar testes, o limite
-de escopo e a autoridade sobre o aceite seguem o método vigente.
-[Matriz e gate](LOGGING-COMPLIANCE.md),
-[exemplo de ERP](examples/logging-narrativo-erp/README.md) e
-[exemplos por componente e cenário](examples/logging-narrativo-componentes/README.md).
+Aceite, decisões finais e revisão independente seguem o fluxo vigente.
+A versão da diretriz evolui independentemente, com análise de impacto quando
+alterar responsabilidades ou regras da metodologia.

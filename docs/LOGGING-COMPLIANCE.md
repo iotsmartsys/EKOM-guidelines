@@ -1,25 +1,52 @@
 # Diagnostic Coverage Matrix e Logging Compliance Gate
 
-**Classe da fonte:** Normativa no escopo experimental habilitado
+**Classe da fonte:** Critérios normativos da Logging and Diagnosability Standard
 
-**Revisão:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r3
+**Versão:** 1.0, vinculada à versão do padrão técnico
 
-**Estado:** experimental. A EKOM 6.0 é a versão oficial vigente.
+**Estado:** preparada para revisão independente e aceite final, conforme ADR-0020.
+
+## Níveis de comprovação
+
+A incidência e a precedência do REC são definidas exclusivamente no
+[padrão técnico](LOGGING-ENGINEERING-STANDARD.md#incidência-e-contrato).
+A qualidade diagnóstica permanece obrigatória em todos os níveis aplicáveis.
+O nível determina o esforço de comprovação.
+
+| Nível | Condição | Evidência no registro existente |
+|---|---|---|
+| Simplificado | Baixo risco operacional | Verificação registrada, com recorte, resultado observado e limitações relevantes |
+| Regular | Implementações e evoluções convencionais | Evidências dos cenários relevantes, incluindo falhas previsíveis |
+| Integral | Fluxos críticos ou de elevada complexidade operacional | DCM-001 e LCG-001 completos |
+
+O Analista determina o nível durante a análise de implementabilidade com
+justificativa objetiva de risco, sujeita à Revisão e à decisão final do
+Arquiteto. Autenticação, autorização, emissão e revogação de credenciais,
+transações com risco de inconsistência, integrações distribuídas com retentativas
+ou compensações e efeitos irreversíveis são candidatos ao integral. O risco
+efetivo fundamenta a classificação. Na via curta, o Consultor classifica e
+justifica no registro existente sob a mesma autoridade final. Mudança de risco
+exige reavaliação pelo fluxo vigente.
+
+Simplificado e regular usam evidência proporcional e as situações de conclusão
+abaixo, dispensando preenchimento integral de matriz e gate. Todos os níveis
+preservam a distinção entre captura sintética, emissão real, evidência ausente
+e defeito demonstrado. A permissão para executar ensaios segue o método.
+Reutilize relatórios e evidências existentes, sem relatório adicional de logging.
 
 ## Diagnostic Coverage Matrix
 
 ### DCM-001 — Cobertura e evidência
 
-**Aplicabilidade.** Mudança de software no recorte habilitado para a revisão.
+**Aplicabilidade.** Mudança classificada no nível integral.
 
 **Regra.** O Implementador confronta as condições do
 [Logging Engineering Standard](LOGGING-ENGINEERING-STANDARD.md#requisitos-e-critérios-de-verificação)
 com o comportamento novo ou afetado, inclusive caminhos adversos observáveis,
 configuração sob controle do produtor e capacidades diagnósticas existentes
 tocadas pela mudança. O Implementador identifica as condições presentes e
-registra a evidência correspondente. Somente o Arquiteto pode autorizar
-exceção a uma obrigação aplicável, por decisão expressa com regra, motivo,
-alcance e validade.
+registra a evidência correspondente. A obrigação aplicável considera as disposições específicas do REC conforme
+a precedência do padrão técnico. Decisões humanas seguem os mecanismos existentes.
 
 Inclua a matriz na seção de conformidade do relatório de implementação
 existente ou referencie evidência equivalente. Na via curta, use o registro
@@ -64,7 +91,7 @@ plataforma externa.
 ### LCG-001 — Verificação no fluxo aplicável
 
 **Aplicabilidade.** Validação da via curta ou Revisão técnica existente de
-mudança governada pelo padrão experimental.
+mudança classificada no nível integral.
 
 **Regra.** Confronte as condições, a implementação e as evidências da matriz.
 Avalie a capacidade de uma pessoa identificar o fato, o contexto, a origem
@@ -89,8 +116,8 @@ ao risco.
 Situações podem coexistir em cenários ou obrigações distintos. Um defeito
 normativo que impeça decidir a obrigação segue o retorno à Autoria previsto
 no fluxo. Êxito funcional é compatível com não conformidade diagnóstica.
-Uma exceção não comprova conformidade e uma limitação ou aceitação de risco
-sem exceção expressa não dispensa a obrigação. Aceite e conclusão pertencem
+A especialização aprovada no REC define a obrigação aplicável. Uma exceção
+a essa obrigação não comprova conformidade. Aceite e conclusão pertencem
 ao Arquiteto.
 
 **Verificação.** Confira se cada obrigação no recorte tem situação
@@ -102,9 +129,9 @@ pelos critérios vigentes do [método](EKOM-METHOD.md#54-revisor-e-challenge).
 ### LCG-002 — Validação proporcional na via curta
 
 **Aplicabilidade.** Alteração pequena explicitamente ordenada pela via curta
-do Consultor em escopo habilitado.
+do Consultor no recorte afetado.
 
-**Regra.** O Consultor aplica LCG-001 na validação prevista pela ordem e
+**Regra.** O Consultor determina o nível e aplica a comprovação correspondente na validação prevista pela ordem e
 registra evidência proporcional no registro da atuação. Uma linha
 consolidada ou referência equivalente é suficiente quando sustenta os
 critérios aplicáveis. O Consultor explicita a própria participação. Se a
@@ -112,5 +139,5 @@ mudança exigir retorno ao fluxo governado por especificação, siga a
 [regra vigente da via curta](EKOM-METHOD.md#42-via-curta-do-consultor).
 
 **Verificação.** Confronte a ordem, o impacto e as evidências com os
-limites da via curta. Quando houver Revisão, aplique o gate na Revisão
+limites da via curta. Quando houver Revisão, aplique a comprovação do nível na Revisão
 existente. A presença de logging não cria gatilho de revisão independente.

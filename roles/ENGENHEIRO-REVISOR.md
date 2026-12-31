@@ -62,10 +62,13 @@ Confronte a implementação com a especificação e com a revisão aprovada do
 contrato. Registre violações com regra e evidência. Precedente contraditório
 não justifica desvio. A aprovação do contrato cabe ao responsável humano.
 
-## Logging e diagnosticabilidade no escopo experimental
+## Logging e diagnosticabilidade
 
 Na Revisão prevista pelo método, confronte aplicabilidade, implementação e
 evidências. Aplique os critérios vigentes de independência e challenge.
 Use IDs normativos nos achados, inclusive quando a cobertura diagnóstica
 obrigatória faltar em uma implementação funcionalmente correta.
 [Logging Compliance Gate](../docs/LOGGING-COMPLIANCE.md#logging-compliance-gate).
+
+A comprovação segue o nível registrado conforme `docs/LOGGING-COMPLIANCE.md`
+na raiz EKOM. DCM e LCG completos são exigidos no nível integral.

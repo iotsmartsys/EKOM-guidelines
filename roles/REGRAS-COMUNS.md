@@ -346,9 +346,9 @@ contraditório não se torna norma.
 
 Norma: [Repository Engineering Contract](../docs/REPOSITORY-ENGINEERING-CONTRACT.md).
 
-## Logging e diagnosticabilidade no escopo experimental
+## Logging e diagnosticabilidade
 
-Confirme a revisão experimental e seu alcance pelo contrato aprovado.
+Aplique a versão referenciada pelo método, observada a precedência do REC.
 Nos escopos que adotam a revisão, siga o
-[roteamento experimental](../docs/EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental)
+[roteamento de logging](../docs/EKOM-METHOD.md#logging-e-diagnosticabilidade)
 e os critérios do papel recebido.

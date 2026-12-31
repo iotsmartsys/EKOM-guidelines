@@ -80,3 +80,10 @@ A ordem genérica de adoção ou implementação não aprova o contrato inferido
 Revisão proposta não substitui a aprovada. Alterações nas regras aprovadas
 seguem o mesmo processo de aprovação. Preserve as revisões anteriores e
 confronte as regras vigentes ao analisar, implementar e revisar cada tarefa.
+
+## Logging e Diagnosticabilidade
+
+A especialização pelo REC segue a precedência da seção
+[Incidência e contrato](LOGGING-ENGINEERING-STANDARD.md#incidência-e-contrato)
+da diretriz v1.0 preparada nesta entrega. Use a aprovação existente do REC
+e identifique versão e revisão da fonte quando especializar sua aplicação.

@@ -37,6 +37,6 @@
 
 <CONTRATO/REVISAO, REGRAS, EVIDENCIAS E DESVIOS>
 
-Em escopo habilitado para logging experimental, registre aqui o resultado
-do Logging Compliance Gate. Relacione os achados aos IDs normativos, às
+Conforme incidência e nível de comprovação de logging, registre aqui o resultado
+da comprovação proporcional, com Logging Compliance Gate completo no integral. Relacione os achados aos IDs normativos, às
 evidências confrontadas e à matriz no relatório de implementação.

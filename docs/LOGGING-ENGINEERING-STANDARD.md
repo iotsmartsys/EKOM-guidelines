@@ -1,10 +1,12 @@
-# Logging Engineering Standard
+# Logging and Diagnosability Standard
 
-**Classe da fonte:** Normativa no escopo experimental habilitado
+**Classe da fonte:** Diretriz transversal normativa de engenharia
 
-**Revisão:** EKOM 5.1 Experimental — Logging e Diagnosticabilidade, r3
+**Versão:** 1.0
 
-**Estado:** experimental. A EKOM 6.0 é a versão oficial vigente.
+**Estado:** preparada sob decisões aprovadas do Arquiteto, pendente de revisão independente e aceite final. A versão oficial da EKOM permanece 6.0.
+
+Decisões de promoção em [ADR-0020](adr/ADR-0020-LOGGING-DIAGNOSABILITY-STANDARD.md).
 
 Este padrão governa a relevância, a clareza, a completude, a utilidade
 diagnóstica e a segurança das informações que o software produz e entrega à
@@ -14,8 +16,7 @@ associada ao registro dispensa duplicação.
 
 Siga o contrato de engenharia e os precedentes de logging aplicáveis à
 aplicação. Use a documentação existente para localizar essas referências e o
-catálogo de erros. Os precedentes devem comportar todas as informações
-obrigatórias. A aplicação pode complementar a mensagem com atributos
+catálogo de erros. A precedência das regras específicas do REC está definida abaixo. A aplicação pode complementar a mensagem com atributos
 estruturados, conforme seu padrão. A EKOM deixa à aplicação a escolha de
 estruturas, nomes de atributos, serialização, formatos e interoperabilidade.
 
@@ -25,7 +26,40 @@ internos do mecanismo, buffering, saturação, descarte, coleta, transporte,
 persistência e demais operações. Garantias de entrega ou persistência e
 mecanismos de detecção de perda estão fora deste padrão. A auditoria segue os
 requisitos próprios do projeto. A aplicação no fluxo vigente está descrita no
-[método experimental](EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental).
+[método](EKOM-METHOD.md#logging-e-diagnosticabilidade).
+
+## Incidência e contrato
+
+As diretrizes de Logging e Diagnosticabilidade da EKOM aplicam-se integralmente, observadas as limitações técnicas do ambiente, salvo quando o Repository Engineering Contract estabelecer regras específicas para o repositório.
+
+Na ausência de disposição específica no contrato, prevalece a diretriz geral da EKOM.
+
+O REC aprovado especializa as regras conforme a tecnologia e a operação locais.
+A aprovação segue a governança existente do REC. Limitações técnicas e regras
+específicas são tratadas nos registros existentes, sem catálogo ou autorização
+adicional. Os precedentes locais são interpretados conforme essas fontes.
+
+| Mudança | Incidência por comportamento afetado |
+|---|---|
+| Nova implementação | Integralmente no escopo implementado |
+| Evolução | Comportamentos novos e alterados |
+| Correção | Fluxo corrigido e insuficiências diagnósticas identificadas |
+| Refatoração | Preservar ou melhorar a capacidade diagnóstica |
+| Legado não alterado | Sem adequação retroativa obrigatória |
+| Alteração exclusivamente documental ou visual sem impacto operacional | Dispensada |
+
+A incidência independe dos arquivos ou componentes modificados. Quando a
+investigação de um defeito exigir instrumentação adicional para compreender
+sua origem, a insuficiência diagnóstica integra o problema e sua correção,
+salvo decisão fundamentada do Arquiteto.
+
+## Identificação e evolução
+
+A versão 1.0 tem ciclo próprio. O REC pode fixar versão, caminho e commit da
+fonte adotada. Na ausência de referência especializada, aplica-se a versão
+explicitamente referenciada pela revisão EKOM adotada. Alterações futuras
+seguem a governança documental existente e avaliam separadamente o impacto
+na metodologia. O histórico próprio está ao final deste documento.
 
 ## Como construir a narrativa da execução
 
@@ -61,13 +95,29 @@ informações obrigatórias no recorte. Veja o
 [exemplo executável de integração com ERP](examples/logging-narrativo-erp/README.md) e os
 [exemplos por componente e cenário](examples/logging-narrativo-componentes/README.md).
 
+
+A narrativa deve permitir localizar operação, causa disponível, decisão de
+tratamento e efeito confirmado sem reconstrução ambígua entre mensagens.
+Preserve a causa original segura ao acrescentar contexto. Diferencie tentativa,
+resultado observado e efeito confirmado. Use correlação para reunir detalhes
+estruturados e texto, evitando repetir contexto e pilhas em cada camada.
+
+Na verificação de LOG-001, LOG-007 e LOG-013, confronte uma captura representativa
+com o cenário. Verifique se o avaliador consegue associar os fatos à execução,
+identificar a causa disponível e distinguir os efeitos confirmados. Redundância,
+fragmentação ou excesso de detalhes que prejudiquem substancialmente essas
+respostas indicam potencial não conformidade. Registre o trecho, a pergunta
+prejudicada e a ambiguidade observada para fundamentar o achado. Completude
+isolada não satisfaz o critério de utilidade. Ajuste granularidade e volume aos
+limites locais, preservando os fatos que distinguem estados e falhas. Mensagens
+curtas podem referenciar detalhes técnicos associados e recuperáveis.
+
 ## Requisitos e critérios de verificação
 
-Os requisitos incidem sobre novas implementações e componentes afetados por
-manutenções dentro do recorte habilitado. As condições de cada requisito são
-avaliadas pelo comportamento, pelo alcance observável do produtor e pelas
-fontes aprovadas do projeto. A forma de registrar a avaliação e a autoridade
-sobre exceções estão na [matriz e no gate](LOGGING-COMPLIANCE.md).
+A incidência e a precedência seguem a seção própria acima. A comprovação
+proporcional está em [Conformidade](LOGGING-COMPLIANCE.md). Os critérios
+técnicos são interpretados conforme o comportamento e as regras aplicáveis
+do REC, com o nível de evidência correspondente.
 
 ### LOG-001 — Informações diagnósticas mínimas
 
@@ -305,13 +355,13 @@ Examine a produção de informações até a interface de logging.
 ### LOG-015 — Adoção incremental e preservação
 
 **Aplicabilidade.** Novas implementações e manutenção de componentes em
-escopo habilitado. A comparação com a baseline se aplica quando a mudança
+escopo afetado. A comparação com a baseline se aplica quando a mudança
 toca um comportamento com capacidade diagnóstica existente.
 
 **Regra.** Aplique o padrão aos comportamentos novos e afetados. Preserve
 capacidades diagnósticas relevantes existentes, inclusive por equivalência
-verificável. Alterações deliberadas dessas capacidades seguem a autoridade do
-projeto e as decisões de exceção quando houver obrigação aplicável. Limite o
+verificável. Alterações deliberadas dessas capacidades seguem a autoridade e o REC
+aprovado do projeto. Limite o
 levantamento da baseline às capacidades tocadas pela mudança.
 
 **Verificação.** Confronte o recorte e as evidências com os comportamentos
@@ -340,3 +390,15 @@ convenções são referências informativas de qualidade diagnóstica. A escolha
 de integração fica no projeto. [OpenTelemetry Logs Data Model](https://opentelemetry.io/docs/specs/otel/logs/data-model/),
 [Elastic Common Schema](https://www.elastic.co/docs/reference/ecs/ecs-event)
 e [Datadog — Attributes and Aliasing](https://docs.datadoghq.com/logs/log_configuration/attributes_naming_convention/).
+
+## Histórico de alterações da diretriz
+
+| Versão | Estado da entrega | Evolução |
+|---|---|---|
+| 1.0 | Preparada para revisão independente | Promoção autorizada do núcleo r3, incidência incremental, precedência do REC, três níveis de comprovação e critérios de legibilidade. ADR-0020. |
+
+A origem é EKOM 5.1 experimental r1–r3, preservada na ADR-0017, nos RUN-001 a
+RUN-003 e no Piloto 001. O Piloto 001 foi aceito pelo Arquiteto como evidência
+suficiente para esta promoção. O aceite técnico da implementação Smart ID
+mantém sua autoridade e seu estado próprios. Experiências futuras dos
+participantes orientarão revisões desta diretriz.

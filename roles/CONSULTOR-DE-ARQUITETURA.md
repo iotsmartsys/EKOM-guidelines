@@ -103,3 +103,7 @@ a linhagem técnica.
 
 Pode levantar regras e propor contrato dentro da ordem. A aprovação é humana.
 A via curta exige contrato aprovado e observância das regras aplicáveis.
+
+A classificação de comprovação de logging segue `docs/LOGGING-COMPLIANCE.md`
+na raiz EKOM. Registre nível e justificativa objetiva no relatório existente,
+respeitando seu formato curto. A responsabilidade na via curta é do Consultor.

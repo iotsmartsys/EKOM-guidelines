@@ -199,15 +199,15 @@ se o conjunto é suficiente e qual risco residual aceita.
 
 ## Aprendizado experimental contínuo
 
-**EKOM 5.1 Experimental, r3 — Logging e Diagnosticabilidade.** A revisão
-orienta a construção de uma narrativa da execução, a preservação de detalhes
-técnicos seguros e o registro de como a operação prosseguiu após uma falha.
-A EKOM 6.0 é a versão oficial.
-[Recorte de adoção](docs/EKOM-METHOD.md#logging-e-diagnosticabilidade--ekom-51-experimental),
+**Logging and Diagnosability Standard v1.0 — preparada para revisão independente.**
+A ordem do Arquiteto aprova a promoção do núcleo r3 a diretriz transversal.
+Esta entrega aguarda aceite final. A EKOM oficial permanece 6.0.
+[Decisão](docs/adr/ADR-0020-LOGGING-DIAGNOSABILITY-STANDARD.md),
 [padrão](docs/LOGGING-ENGINEERING-STANDARD.md),
-[exemplo de ERP](docs/examples/logging-narrativo-erp/README.md),
-[exemplos por componente e cenário](docs/examples/logging-narrativo-componentes/README.md) e
-[validação da r3](docs/reports/ekom-5.1-logging-diagnosticability/validation/run-003.md).
+[conformidade](docs/LOGGING-COMPLIANCE.md) e
+[integração](docs/EKOM-METHOD.md#logging-e-diagnosticabilidade).
+O [Piloto 001](docs/reports/ekom-5.1-logging-diagnosticability/validation/pilot-001.md)
+preserva a evidência experimental que fundamentou a promoção.
 
 **Engenharia de Interfaces Orientada por Protótipos.** O experimento avalia
 o uso de protótipos interativos aprovados pelo Arquiteto como referência da

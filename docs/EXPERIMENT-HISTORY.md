@@ -905,3 +905,9 @@ outro caso de coluna ausente na mesma escrita. O aceite técnico definitivo
 continua pendente. O registro reúne as evidências, os aprendizados e as
 condições para futuras aplicações da r3.
 [Registro do Piloto 001](reports/ekom-5.1-logging-diagnosticability/validation/pilot-001.md).
+
+## Promoção preparada de Logging e Diagnosticabilidade v1.0
+
+A ADR-0020 consolida DA-01 a DA-06 da ordem de promoção. O piloto sustenta
+a utilidade do núcleo técnico; custo e abrangência em outros alvos continuam
+a observar. A entrega aguarda revisão independente e aceite final.
