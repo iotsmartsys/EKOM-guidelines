@@ -1579,3 +1579,26 @@ vigente e o [registro de aceite](reports/logging-diagnosability-standard-001/val
 detalha autorização, referências e validações. Prototipação e relatórios
 evolutivos não foram incorporados. A adoção pelos participantes permanece
 deliberada; o aceite do Smart ID conserva autoridade própria.
+
+
+## Encerramento do experimento do processo de prototipação — 31/12/2026
+
+**Estado:** encerramento decidido expressamente pelo Arquiteto, sem promoção
+normativa.
+
+A sequência de prototipação, implementação isolada, homologação e integração
+funcional não será incorporada como parte da metodologia EKOM. O uso
+facultativo de protótipos em projetos ou situações específicas continua
+possível. O [registro formal](experiments/PROTOTYPE-DRIVEN-UI-ENGINEERING.md#encerramento-por-decisão-do-arquiteto--31122026)
+preserva a fundamentação, o conhecimento investigativo e as evidências.
+
+Esta decisão não altera nem rejeita a ADR-0019 sobre precedentes de interface,
+que permanece preservada na branch de origem para avaliação independente.
+Também não altera a EKOM 6.1, Logging v1.0 ou o experimento de relatórios
+evolutivos. Os critérios de maturidade citados no encerramento não criam
+obrigações gerais; eventual formalização exige deliberação própria.
+
+O impacto é documental, de classificação patch segundo Governança §5, sem
+mudança operacional ou publicação de nova versão. Não há substituição de
+uma decisão arquitetural normativa anterior: encerra-se uma hipótese
+experimental, preservando integralmente seu registro histórico.

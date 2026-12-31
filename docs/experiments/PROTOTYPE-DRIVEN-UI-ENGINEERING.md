@@ -1,8 +1,73 @@
 # Prototype-Driven UI Engineering — Engenharia de Interfaces Orientada por Protótipos
 
-**Estado** — em validação · **Registro inicial** — 26/12/2026
+**Estado** — encerrado sem promoção normativa em 31/12/2026 · **Registro inicial** — 26/12/2026
 
 **Natureza** — experimental, de caráter informativo e sem efeito normativo
+
+## Encerramento por decisão do Arquiteto — 31/12/2026
+
+**Fonte da decisão:** ordem expressa do Arquiteto para encerramento do
+experimento do processo de prototipação. Este registro formaliza a decisão
+humana; não constitui aprovação autônoma do executor.
+
+O experimento está encerrado. A sequência de prototipação, implementação
+isolada, homologação e integração funcional não será incorporada como parte
+da metodologia EKOM. A decisão não impede o uso facultativo de protótipos em
+projetos ou situações específicas, sob as autoridades já aplicáveis.
+
+### Fundamentação e conhecimento adquirido
+
+O experimento contribuiu para a compreensão do comportamento dos modelos de
+inteligência artificial, especialmente quanto à interpretação, aderência e
+execução de instruções. Esse aprendizado é um resultado investigativo; não
+demonstra eficácia metodológica generalizável nem invalida os resultados
+positivos e as limitações registrados nos casos históricos.
+
+O Arquiteto considerou não demonstradas condições suficientes de
+governabilidade, reprodutibilidade, adotabilidade, verificabilidade,
+proporcionalidade e valor metodológico mensurável. Permanecem indefinidos:
+
+- limites e abrangência da prototipação;
+- critérios objetivos de conclusão e conformidade;
+- métodos de prototipação admissíveis;
+- responsabilidade pela produção dos protótipos;
+- participação das áreas de negócio;
+- necessidade de profissionais especializados em UX;
+- critérios de avaliação pelos gates de engenharia.
+
+Resultados experimentais positivos, isoladamente, não justificam criar
+obrigações metodológicas. Os critérios e as questões acima fundamentam esta
+decisão específica: não instituem checklist, gate ou obrigação geral da EKOM.
+Sua eventual formalização depende de deliberação própria.
+
+### Alcance e preservação
+
+O encerramento alcança exclusivamente o experimento do processo de
+prototipação. A decisão de precedentes de interface da ADR-0019, preservada em
+`docs/ekom-6.1-interface-precedents`, permanece separada para avaliação
+independente; não é rejeitada, promovida ou alterada por este encerramento.
+A [ADR-0019 na revisão histórica](https://github.com/iotsmartsys/EKM-guidelines/blob/b25140f1e99536482aa4bc55915b97be2185b100/docs/adr/ADR-0019-INTERFACE-PRECEDENTS.md)
+identifica essa decisão sem incorporar a branch à versão oficial.
+
+A EKOM 6.1 e a Logging and Diagnosability Standard v1.0 permanecem vigentes.
+O experimento de relatórios evolutivos, as branches e os artefatos históricos
+não são alterados. Não há nova obrigação normativa nem mudança dos papéis,
+estágios, gates ou contratos de engenharia oficiais.
+
+O impacto documental é classificado como **patch**, conforme a
+[Governança, §5](../GOVERNANCE.md#5-versionamento): registro de encerramento e
+esclarecimento de estado, sem mudança operacional da metodologia oficial.
+Este registro não publica nova versão, release ou tag.
+
+### Leitura do registro histórico
+
+O estado anterior era **em validação**. Todas as seções a partir de
+«Hipótese», inclusive evidências, conclusões, pendências e referências, são
+preservadas como registro histórico anterior ao encerramento. Suas menções a
+continuidade experimental, aplicações futuras ou possível incorporação
+normativa descrevem aquele momento; não mantêm o experimento aberto nem
+prevalecem sobre a decisão acima. O encerramento não equivale à homologação
+das implementações participantes ou à resolução das pendências históricas.
 
 ## Hipótese
 

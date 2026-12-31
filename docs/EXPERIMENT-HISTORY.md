@@ -926,3 +926,23 @@ vigente e o [registro de aceite](reports/logging-diagnosability-standard-001/val
 detalha autorização, referências e validações. Prototipação e relatórios
 evolutivos não foram incorporados. A adoção pelos participantes permanece
 deliberada; o aceite do Smart ID conserva autoridade própria.
+
+
+## Encerramento do experimento de prototipação — 31/12/2026
+
+Por decisão expressa do Arquiteto, o experimento do processo de prototipação
+foi encerrado sem promoção normativa. A sequência de prototipação,
+implementação isolada, homologação e integração funcional não será incorporada
+à EKOM; o uso facultativo de protótipos permanece possível.
+
+O aprendizado sobre interpretação, aderência e execução de instruções por
+modelos de IA é preservado como resultado investigativo. Os resultados
+positivos não demonstraram condições suficientes para tornar a sequência
+uma obrigação metodológica. A fundamentação e as questões indefinidas estão
+no [registro formal do encerramento](experiments/PROTOTYPE-DRIVEN-UI-ENGINEERING.md#encerramento-por-decisão-do-arquiteto--31122026).
+
+Os casos Dashboard e Device Settings, suas evidências, conclusões e limitações
+permanecem históricos, sem nova homologação ou resolução presumida das
+pendências. O encerramento não alcança a decisão de precedentes de interface
+(ADR-0019), a EKOM 6.1, Logging v1.0 ou o experimento de relatórios evolutivos.
+Os critérios usados nesta decisão não se tornam obrigações gerais da EKOM.

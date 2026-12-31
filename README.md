@@ -211,11 +211,13 @@ RR-01 será tratado nas integrações com evoluções paralelas.
 O [Piloto 001](docs/reports/ekom-5.1-logging-diagnosticability/validation/pilot-001.md)
 preserva a evidência experimental que fundamentou a promoção.
 
-**Engenharia de Interfaces Orientada por Protótipos.** O experimento avalia
-o uso de protótipos interativos aprovados pelo Arquiteto como referência da
-especificação, com implementação isolada e homologação antes da integração
-funcional. Os casos iniciais do iOS estão em validação experimental, sem
-caráter normativo. [Registro do experimento](docs/experiments/PROTOTYPE-DRIVEN-UI-ENGINEERING.md).
+**Engenharia de Interfaces Orientada por Protótipos — experimento encerrado
+sem promoção normativa em 31/12/2026.** Por decisão do Arquiteto, a sequência
+de prototipação, implementação isolada, homologação e integração funcional
+não será incorporada à metodologia. Protótipos continuam facultativos em
+projetos ou situações específicas. A decisão separada sobre precedentes de
+interface (ADR-0019) permanece preservada para avaliação independente.
+[Encerramento e evidências históricas](docs/experiments/PROTOTYPE-DRIVEN-UI-ENGINEERING.md#encerramento-por-decisão-do-arquiteto--31122026).
 
 As hipóteses da EKOM são continuamente confrontadas com experimentos reais.
 Teorias, papéis e mecanismos podem ser confirmados, ajustados ou refutados
