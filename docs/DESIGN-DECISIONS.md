@@ -1564,3 +1564,18 @@ do mecanismo na EKOM 5.0 e são referências históricas quanto à qualificaçã
 A ADR-0020 consolida DA-01 a DA-06 da ordem de promoção. O piloto sustenta
 a utilidade do núcleo técnico; custo e abrangência em outros alvos continuam
 a observar. A entrega aguarda revisão independente e aceite final.
+
+## Aceite definitivo de Logging v1.0 e promoção da EKOM 6.1 — 31/12/2026
+
+O Arquiteto concedeu aceite técnico definitivo da Logging and Diagnosability
+Standard v1.0 e aprovou a evolução minor EKOM 6.1. DA-01 a DA-06 estão
+integralmente aprovadas; RI-01 foi encerrado após reverificação independente.
+RR-02 foi aceito como risco residual; RR-01 será tratado nas integrações com
+evoluções paralelas. Esta decisão sucede o estado de preparação acima, sem
+reescrever relatórios ou evidências históricas.
+
+A [ADR-0020](adr/ADR-0020-LOGGING-DIAGNOSABILITY-STANDARD.md) registra a decisão
+vigente e o [registro de aceite](reports/logging-diagnosability-standard-001/validation/2026-12-31T180100Z-1.0-8b16d9e-aceite-oficializacao.md)
+detalha autorização, referências e validações. Prototipação e relatórios
+evolutivos não foram incorporados. A adoção pelos participantes permanece
+deliberada; o aceite do Smart ID conserva autoridade própria.

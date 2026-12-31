@@ -1,6 +1,6 @@
 # Instruções permanentes e roteamento EKOM
 
-**Modelo EKOM:** 6.0
+**Modelo EKOM:** 6.1
 
 **Modalidade:** capacidades referenciadas e governança proporcional
 

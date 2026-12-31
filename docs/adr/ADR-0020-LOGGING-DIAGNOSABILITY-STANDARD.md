@@ -1,13 +1,13 @@
 # ADR-0020 — Logging and Diagnosability Standard v1.0
 
-**Estado:** decisões aprovadas pelo Arquiteto, formalização preparada para revisão independente e aceite final.
+**Estado:** aceita pelo Arquiteto em 31/12/2026; diretriz v1.0 vigente na EKOM 6.1.
 
 ## Contexto
 
 O experimento EKOM 5.1 r1–r3 demonstrou utilidade diagnóstica no Piloto 001.
 A ordem do Arquiteto autoriza promover o núcleo técnico, com seis decisões.
 A [ADR-0017](ADR-0017-LOGGING-DIAGNOSTICABILITY-EXPERIMENT.md) preserva a origem
-experimental. A ADR-0019 já existe na branch 6.1, portanto este registro usa
+experimental. A ADR-0019 já existe na branch `docs/ekom-6.1-interface-precedents`, portanto este registro usa
 0020 para evitar colisão sem incorporar a evolução de interfaces.
 
 ## Decisão
@@ -25,7 +25,7 @@ As obrigações técnicas têm fonte no [padrão](../LOGGING-ENGINEERING-STANDAR
 A comprovação tem fonte em [Conformidade](../LOGGING-COMPLIANCE.md).
 Os IDs DA desta ADR identificam a ordem atual e são distintos das decisões
 DA da ADR-0017. Esta decisão substitui a exigência de habilitação experimental
-na entrega proposta, preservando as fronteiras técnicas e o histórico anterior.
+na revisão vigente, preservando as fronteiras técnicas e o histórico anterior.
 
 ## Consequências
 
@@ -34,14 +34,20 @@ pelos participantes acompanha a revisão EKOM deliberadamente adotada.
 O REC usa a aprovação existente. Não há autorização paralela para especializar
 logging. Evidências são incorporadas aos relatórios existentes conforme o nível.
 
-A mudança é candidata a evolução minor da EKOM conforme Governança §5, pois
+O Arquiteto aprovou o impacto minor conforme Governança §5: a mudança
 adiciona regra transversal com incidência incremental e mantém estados e papéis.
-A numeração final depende da ordem de integração das branches 6.1 e 6.2 e do
-aceite do Arquiteto. A versão oficial permanece 6.0 nesta entrega. Versões
+A versão oficial resultante é EKOM 6.1, sobre a main 6.0. As numerações
+provisórias das branches de interfaces e relatórios evolutivos não reservam
+versões oficiais; sua reconciliação permanece para integrações futuras (RR-01).
+Seus conteúdos não integram esta promoção. Versões
 futuras da diretriz não exigem automaticamente nova versão da metodologia;
 alterações em papéis ou fluxo demandam avaliação própria de compatibilidade.
 
 O núcleo diagnóstico é sustentado pelo piloto. Custo em outras tecnologias e
 utilidade em diferentes operações continuam hipóteses a observar. A suficiência
-para promoção foi decidida pelo Arquiteto. A entrega local aguarda revisão
-independente e deliberação, sem integração, release ou alteração de consumidores.
+para promoção foi decidida pelo Arquiteto, que aceitou RR-02 como risco residual.
+DA-01 a DA-06 foram integralmente aprovadas e RI-01 foi encerrado após
+reverificação independente em `8b16d9e`. Integração e publicação foram
+expressamente autorizadas, sem alteração de repositórios participantes.
+O [registro formal do aceite](../reports/logging-diagnosability-standard-001/validation/2026-12-31T180100Z-1.0-8b16d9e-aceite-oficializacao.md)
+preserva a decisão humana, as referências e os limites.

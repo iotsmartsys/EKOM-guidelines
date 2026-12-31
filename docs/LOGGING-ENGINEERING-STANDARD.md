@@ -4,7 +4,7 @@
 
 **Versão:** 1.0
 
-**Estado:** preparada sob decisões aprovadas do Arquiteto, pendente de revisão independente e aceite final. A versão oficial da EKOM permanece 6.0.
+**Estado:** aceita pelo Arquiteto em 31/12/2026 e vigente na EKOM 6.1, conforme ADR-0020.
 
 Decisões de promoção em [ADR-0020](adr/ADR-0020-LOGGING-DIAGNOSABILITY-STANDARD.md).
 
@@ -327,7 +327,7 @@ antes da emissão os dados derivados de entradas, recursos e exceções. Use
 referências seguras que preservem o diagnóstico aplicável. Proteja também
 dados pessoais cuja divulgação seja indevida, inclusive quando aparecerem
 em mensagens internas, parâmetros de comandos ou detalhes do mecanismo. As
-evidências seguem também a [regra 8.0 da EKOM 6.0](EKOM-METHOD.md#80-informações-sensíveis-não-são-versionadas).
+evidências seguem também a [regra 8.0 da EKOM 6.1](EKOM-METHOD.md#80-informações-sensíveis-não-são-versionadas).
 
 **Verificação.** Inspecione os caminhos dos dados relevantes e exercite
 entradas com marcadores sintéticos, inclusive caminhos de falha que possam
@@ -395,7 +395,7 @@ e [Datadog — Attributes and Aliasing](https://docs.datadoghq.com/logs/log_conf
 
 | Versão | Estado da entrega | Evolução |
 |---|---|---|
-| 1.0 | Preparada para revisão independente | Promoção autorizada do núcleo r3, incidência incremental, precedência do REC, três níveis de comprovação e critérios de legibilidade. ADR-0020. |
+| 1.0 | Aceita e vigente em 31/12/2026 na EKOM 6.1 | Promoção autorizada do núcleo r3, incidência incremental, precedência do REC, três níveis de comprovação e critérios de legibilidade. ADR-0020. |
 
 A origem é EKOM 5.1 experimental r1–r3, preservada na ADR-0017, nos RUN-001 a
 RUN-003 e no Piloto 001. O Piloto 001 foi aceito pelo Arquiteto como evidência

@@ -4,7 +4,7 @@
 
 **Versão:** 1.0, vinculada à versão do padrão técnico
 
-**Estado:** preparada para revisão independente e aceite final, conforme ADR-0020.
+**Estado:** aceita pelo Arquiteto em 31/12/2026 e vigente na EKOM 6.1, conforme ADR-0020.
 
 ## Níveis de comprovação
 

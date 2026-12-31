@@ -1,6 +1,6 @@
 # Repository Engineering Contract
 
-**Modelo EKOM:** 6.0
+**Modelo EKOM:** 6.1
 
 ## 1. Aplicação
 
@@ -85,5 +85,5 @@ confronte as regras vigentes ao analisar, implementar e revisar cada tarefa.
 
 A especialização pelo REC segue a precedência da seção
 [Incidência e contrato](LOGGING-ENGINEERING-STANDARD.md#incidência-e-contrato)
-da diretriz v1.0 preparada nesta entrega. Use a aprovação existente do REC
+da diretriz v1.0 vigente na EKOM 6.1. Use a aprovação existente do REC
 e identifique versão e revisão da fonte quando especializar sua aplicação.

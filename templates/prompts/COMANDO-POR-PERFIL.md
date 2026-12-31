@@ -1,6 +1,6 @@
 # Comando mínimo — perfil EKOM referenciado
 
-**Modelo EKOM:** 6.0
+**Modelo EKOM:** 6.1
 
 **Estado:** vigente
 

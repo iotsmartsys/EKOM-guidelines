@@ -1,6 +1,6 @@
 # Regras comuns dos perfis EKOM
 
-**Modelo EKOM aplicável:** 6.0
+**Modelo EKOM aplicável:** 6.1
 
 **Versão do perfil:** 4.0
 

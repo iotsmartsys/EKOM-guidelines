@@ -1,8 +1,8 @@
 # Método EKOM
 
-**Versão do documento:** 6.0
+**Versão do documento:** 6.1
 
-**Modelo EKOM:** 6.0
+**Modelo EKOM:** 6.1
 
 **Estado:** aprovado e vigente
 
@@ -683,7 +683,7 @@ não é gate universal nem substitui avaliação da solução e decisão do Arqu
 
 ## 12. Limites atuais
 
-O EKOM 6.0 não define infraestrutura distribuída de agentes e não promete
+O EKOM 6.1 não define infraestrutura distribuída de agentes e não promete
 autonomia completa de julgamento. O modelo atual não substitui Arquiteto,
 testes, revisão, observabilidade ou CI/CD. Autonomia completa permanece
 horizonte evolutivo condicionado a evidências futuras.
@@ -705,8 +705,8 @@ Norma: [Repository Engineering Contract](REPOSITORY-ENGINEERING-CONTRACT.md).
 
 ## Logging e Diagnosticabilidade
 
-Esta entrega referencia a Logging and Diagnosability Standard v1.0, preparada
-para revisão independente e aceite final. A EKOM oficial permanece 6.0.
+A EKOM 6.1 referencia a Logging and Diagnosability Standard v1.0, aceita
+pelo Arquiteto em 31/12/2026 e vigente conforme ADR-0020.
 
 A diretriz é transversal obrigatória segundo as decisões aprovadas na
 [ADR-0020](adr/ADR-0020-LOGGING-DIAGNOSABILITY-STANDARD.md). Sua aplicação geral

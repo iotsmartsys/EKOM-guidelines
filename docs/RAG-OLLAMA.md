@@ -38,11 +38,12 @@ operacionais devem preferir fontes normativas e vigentes. O prompt exige
 citação de caminho e seção e orienta o modelo a explicitar quando o contexto
 não sustenta uma resposta.
 
-O índice também recupera as fontes de logging da EKOM 5.1 Experimental.
+O índice recupera a diretriz de logging v1.0 vigente e suas fontes históricas
+da EKOM 5.1 Experimental.
 Confira o estado e a revisão no conteúdo antes de aplicar a orientação ao
-contrato de um adotante. A EKOM 6.0 é a versão oficial vigente.
+contrato de um adotante. A EKOM 6.1 é a versão oficial vigente.
 
-Reindexe a base local ao migrar para a EKOM 6.0. O documento e a decisão
+Reindexe a base local ao migrar para a EKOM 6.1. O documento e a decisão
 originais sobre Repository Readiness passam a ser recuperados como evidência
 histórica.
 

@@ -1,6 +1,6 @@
 # EKOM Guidelines
 
-**Modelo EKOM vigente:** 6.0
+**Modelo EKOM vigente:** 6.1
 
 **Estado:** aprovado e vigente
 
@@ -62,7 +62,7 @@ O EKOM deve começar pequeno. Governança é útil quando acelera decisões, red
 retrabalho ou aumenta confiança; não quando apenas multiplica documentos,
 agentes ou passagens operacionais.
 
-## Princípios da versão 6.0
+## Princípios da versão 6.1
 
 - A especificação é a fonte da verdade, nasce antes do código e possui ciclo de
   vida próprio.
@@ -199,9 +199,11 @@ se o conjunto é suficiente e qual risco residual aceita.
 
 ## Aprendizado experimental contínuo
 
-**Logging and Diagnosability Standard v1.0 — preparada para revisão independente.**
-A ordem do Arquiteto aprova a promoção do núcleo r3 a diretriz transversal.
-Esta entrega aguarda aceite final. A EKOM oficial permanece 6.0.
+**Logging and Diagnosability Standard v1.0 — aceita e vigente na EKOM 6.1.**
+O Arquiteto concedeu aceite técnico definitivo em 31/12/2026, aprovando
+DA-01 a DA-06, encerrando RI-01 e aceitando RR-02 como risco residual.
+RR-01 será tratado nas integrações com evoluções paralelas.
+[Registro formal do aceite](docs/reports/logging-diagnosability-standard-001/validation/2026-12-31T180100Z-1.0-8b16d9e-aceite-oficializacao.md).
 [Decisão](docs/adr/ADR-0020-LOGGING-DIAGNOSABILITY-STANDARD.md),
 [padrão](docs/LOGGING-ENGINEERING-STANDARD.md),
 [conformidade](docs/LOGGING-COMPLIANCE.md) e
@@ -333,7 +335,7 @@ docs/
 ## Conteúdo
 
 - [`docs/EKOM-CONCEPT.md`](docs/EKOM-CONCEPT.md): definição, visão, problema e limites.
-- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.0.
+- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.1.
 - [`docs/VISION.md`](docs/VISION.md): estado futuro orientado por especificações.
 - [`docs/PRINCIPLES.md`](docs/PRINCIPLES.md): princípios normativos do EKOM.
 - [`docs/GLOSSARY.md`](docs/GLOSSARY.md): vocabulário canônico e termos legados.
@@ -395,7 +397,7 @@ ou julgamento humano. Orquestração é a coordenação normativa do trabalho pe
 especificação, não uma alegação de automação total. Qualidade e aceleração
 continuam hipóteses a demonstrar em casos reais.
 - [`docs/EKOM-CONCEPT.md`](docs/EKOM-CONCEPT.md): definição, objetivo e limites.
-- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.0.
+- [`docs/EKOM-METHOD.md`](docs/EKOM-METHOD.md): método de referência 6.1.
 - [`docs/VISION.md`](docs/VISION.md): visão e horizonte evolutivo.
 - [`docs/PRINCIPLES.md`](docs/PRINCIPLES.md): princípios normativos.
 - [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md): evolução e versionamento.
@@ -408,7 +410,7 @@ continuam hipóteses a demonstrar em casos reais.
 
 ## Limite atual e horizonte
 
-O EKOM 6.0 não promete substituição do Arquiteto nem autonomia completa de
+O EKOM 6.1 não promete substituição do Arquiteto nem autonomia completa de
 julgamento. A interpretação conservadora da pesquisa pública e dos experimentos
 registrados é que eles ainda não sustentam engenharia de software amplamente
 autônoma, de ponta a ponta, sem supervisão e autoridade humanas. A base pública

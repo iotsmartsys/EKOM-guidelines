@@ -3,9 +3,9 @@
 Use este arquivo somente quando o projeto precisar de regras locais além da
 diretriz externa aplicável.
 
-**Versão do documento:** 6.0
+**Versão do documento:** 6.1
 
-**Versão do modelo EKOM:** 6.0
+**Versão do modelo EKOM:** 6.1
 
 **Estado:** vigente
 
